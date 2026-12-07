@@ -7,7 +7,7 @@
 <script>
 /* Номер сборки. При обновлении меняйте его здесь и в version.txt — тогда Telegram не покажет старую копию из кэша. */
 (function () {
-  var BUILD = '2026-12-07.1';
+  var BUILD = '2026-12-07.2';
   window.WW_BUILD = BUILD;
   try {
     if (!window.fetch || !window.URL || !/^https?:$/.test(location.protocol)) return;
@@ -400,6 +400,28 @@ svg.i.sm { width: 14px; height: 14px; stroke-width: 2.6; }
 .chips button.on { background: var(--accent); color: var(--on-accent); }
 .day { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--muted); margin: 18px 0 6px; }
 .oplist .op { background: var(--surface); border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; }
+/* календарь платежей */
+.calnav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.calnav b { font-size: 17px; font-weight: 800; }
+.calnav .iconbtn svg.i { width: 18px; height: 18px; }
+.calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; background: var(--surface); border-radius: 22px; padding: 12px 10px 10px; }
+.calgrid .wd { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--faint); padding-bottom: 4px; }
+.calgrid .wd.we { color: color-mix(in srgb, var(--expense) 70%, var(--faint)); }
+.cday { height: 46px; border-radius: 13px; display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 14.5px; font-weight: 700; color: var(--text); transition: background .15s; }
+.cday.past { color: var(--muted); }
+.cday.today { box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
+.cday.sel { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.cdots { display: flex; gap: 3px; height: 5px; }
+.cdots i { width: 5px; height: 5px; border-radius: 50%; background: var(--dc); }
+.cday.sel .cdots i { box-shadow: 0 0 0 1.5px var(--on-accent); }
+.calleg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: 10px 2px 0; }
+.calleg i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+.evst { font-size: 11.5px; font-weight: 700; }
+.op.paid .t { color: var(--muted); }
+.op.paid .a > span:first-child { opacity: .55; }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface2); border-radius: 14px; padding: 6px; margin-top: 10px; }
+.stepper button { width: 42px; height: 42px; border-radius: 12px; background: var(--surface); font-size: 22px; font-weight: 700; display: grid; place-items: center; }
+.stepper b { font-size: 15px; font-weight: 800; text-align: center; }
 .empty { text-align: center; padding: 36px 10px; color: var(--muted); display: grid; gap: 8px; justify-items: center; }
 
 /* аналитика */
@@ -566,6 +588,7 @@ html.no-anim .device { width: 390px; height: 844px; min-height: 0; border-radius
       <li>Аналитика → «Спросить» → AI-помощник отвечает по этим же данным.</li>
       <li><b>Бейджи на нижнем меню:</b> «Операции» — сколько новых записей (в списке они отмечены точкой), «Счета» — долги с просрочкой или сроком в ближайшие 3 дня, точка на «Аналитике» — лимит категории исчерпан. Бейдж гаснет, когда раздел открыт. Добавьте расход на главной — счётчик на «Операциях» подпрыгнет.</li>
       <li><b>Боковое меню:</b> кнопка ☰ слева вверху → плавающая панель со всеми разделами, бейджами и профилем. Закрывается крестиком, тапом мимо панели или свайпом влево.</li>
+      <li><b>Календарь платежей:</b> ☰ → «Календарь» или «⋯» в доке. Сетка месяца с точками в дни платежей, ближайшие 30 дней, «Оплатить» сразу записывает расход; свои регулярные платежи — «Новый платёж».</li>
       <li><b>Новый счёт:</b> Счета → «+» или «Новый счёт»: название, карта или наличные, валюта, цвет и стартовый баланс. Карта собирается на глазах.</li>
       <li><b>Лимиты:</b> Главная → «Все лимиты» (или ☰ → «Лимиты»): все лимиты месяца, задать лимит любой категории, изменить или удалить.</li>
       <li><b>Liquid Glass:</b> док внизу — не размытие, а настоящая линза: край преломляет и чуть увеличивает экран под ним, по кромке радужный отлив и блик. Прокрутите главную — содержимое «перетекает» через стекло. Выключается в Профиле.</li>
@@ -1129,6 +1152,7 @@ const PF = {
   spark: { f: 'M12 2.5Q13.2 10.8 21.5 12Q13.2 13.2 12 21.5Q10.8 13.2 2.5 12Q10.8 10.8 12 2.5z' },
   gear: { f: gear, h: 'M12 8.9a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z', s: 1.4 },
   dots: { f: dots6 },
+  calf: { f: 'M7 4.5h10A3.5 3.5 0 0 1 20.5 8v9.5A3.5 3.5 0 0 1 17 21H7a3.5 3.5 0 0 1-3.5-3.5V8A3.5 3.5 0 0 1 7 4.5zM7.1 2.6a1 1 0 0 1 2 0v3h-2zM14.9 2.6a1 1 0 0 1 2 0v3h-2z', c: 'M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.4h.01M12 17.4h.01' },
 };
 let icfN = 0;
 function icf(n, cls = 'fi') {
@@ -1266,6 +1290,15 @@ function seed() {
       { id: 4, dir: 'lent', person: 'Тимур', amount: 1000, cur: 'USD', paid: 0, due: due(20), pays: [] },
     ],
     nextDebt: 5,
+    // календарь: регулярные платежи и поступления (auto — оплату узнаём по операциям месяца)
+    bills: [
+      { id: 1, title: 'Аренда квартиры', kind: 'expense', cat: 'rent', amount: 3000000, cur: 'UZS', acc: 'uz', day: 1, auto: true, start: +new Date(today.getFullYear(), today.getMonth() - 1, 1) },
+      { id: 2, title: 'Зарплата', kind: 'income', cat: 'salary', amount: 15000000, cur: 'UZS', acc: 'uz', day: 5, auto: true, start: +new Date(today.getFullYear(), today.getMonth() - 1, 1) },
+      { id: 3, title: 'Коммуналка', kind: 'expense', cat: 'util', amount: 450000, cur: 'UZS', acc: 'uz', day: 10, auto: true, start: +new Date(today.getFullYear(), today.getMonth() - 1, 1) },
+      { id: 4, title: 'Рассрочка за телефон', kind: 'expense', cat: 'shop', amount: 850000, cur: 'UZS', acc: 'humo', day: 18, start: +new Date(today.getFullYear(), today.getMonth(), 1) },
+      { id: 5, title: 'Мобильная связь', kind: 'expense', cat: 'util', amount: 65000, cur: 'UZS', acc: 'humo', day: 25, start: +new Date(today.getFullYear(), today.getMonth(), 1) },
+    ],
+    billDone: {}, nextBill: 6, calOff: 0, calSel: null,
     // цели — отдельная сущность: деньги остаются на счетах, цель только откладывает их часть (резервирование)
     goals: [
       { id: 1, type: 'goal', name: 'Автомобиль', target: 150000000, cur: 'UZS', monthly: 10000000, alloc: { uz: 2000000 } },
@@ -1277,14 +1310,14 @@ function seed() {
 function zeroState() {
   const s = seed();
   return { ...s, mine: true, accounts: s.accounts.map((a) => ({ ...a, num: '', initial: 0 })), ops: [], budgets: {}, debts: [], nextId: 1, nextDebt: 1, nextGoal: 3, chat: [],
-    opsSeen: 0, opsHi: 0, seenDebts: [], seenOver: [],
+    opsSeen: 0, opsHi: 0, seenDebts: [], seenOver: [], bills: [], billDone: {}, nextBill: 1,
     goals: [{ id: 2, type: 'reserve', name: 'Неприкосновенный запас', target: null, cur: 'UZS', alloc: {} }] };
 }
 // Свои данные (после «Начать с нуля») хранятся только на этом устройстве, в браузере Telegram
 const STORE_KEY = 'who-wallet-prototype-mine-v1';
 function saveMine() {
   if (!S.mine) return;
-  try { localStorage.setItem(STORE_KEY, JSON.stringify({ accounts: S.accounts, ops: S.ops, budgets: S.budgets, debts: S.debts, goals: S.goals, nextId: S.nextId, nextDebt: S.nextDebt, nextGoal: S.nextGoal, cur: S.cur, opsSeen: S.opsSeen, seenDebts: S.seenDebts, seenOver: S.seenOver })); } catch (e) { /* хранилище недоступно */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ accounts: S.accounts, ops: S.ops, budgets: S.budgets, debts: S.debts, goals: S.goals, nextId: S.nextId, nextDebt: S.nextDebt, nextGoal: S.nextGoal, cur: S.cur, opsSeen: S.opsSeen, seenDebts: S.seenDebts, seenOver: S.seenOver, bills: S.bills, billDone: S.billDone, nextBill: S.nextBill })); } catch (e) { /* хранилище недоступно */ }
 }
 function loadMine() {
   try {
@@ -1370,6 +1403,72 @@ function ring(r, size, sw, color, label, k) {
 }
 const bigRing = (r, size, sw, color, k, big, small) => `<div class="bigring" style="width:${size}px;height:${size}px">${ring(r, size, sw, color, '', k)}<div><div style="font-size:${Math.round(size / 5)}px;font-weight:800;line-height:1.1">${big}</div><div class="small muted">${small}</div></div></div>`;
 const fill = (pct, k, style = '') => `<span data-w="${Math.max(0, Math.min(100, pct)).toFixed(1)}%" data-k="${k}" style="width:0;${style}"></span>`;
+// ================= календарь платежей =================
+const billKey = (b, y, m) => `${b.id}:${y}-${m}`;
+/** оплачен ли платёж в этом месяце: отмечен вручную или (для auto) есть операция той же категории и близкой суммы */
+function billPaid(b, y, m) {
+  if (S.billDone[billKey(b, y, m)]) return true;
+  if (!b.auto) return false;
+  const want = conv(b.amount, b.cur, 'UZS');
+  return S.ops.some((o) => o.kind === b.kind && o.cat === b.cat && o.date.getFullYear() === y && o.date.getMonth() === m && Math.abs(opUZS(o) - want) <= want * 0.3);
+}
+/** события месяца: регулярные платежи и сроки долгов */
+function monthEvents(y, m) {
+  const dim = new Date(y, m + 1, 0).getDate(), ev = [];
+  for (const b of S.bills) {
+    if (new Date(y, m + 1, 0) < new Date(b.start)) continue;
+    ev.push({ type: 'bill', b, y, m, date: new Date(y, m, Math.min(b.day, dim)), title: b.title, amount: b.amount, cur: b.cur, inc: b.kind === 'income', paid: billPaid(b, y, m), col: catOf(b.cat).col, icon: catOf(b.cat).icon });
+  }
+  for (const x of liveDebts()) {
+    if (!x.due || x.paid >= x.amount || x.due.getFullYear() !== y || x.due.getMonth() !== m) continue;
+    ev.push({ type: 'debt', x, date: sod(x.due), title: x.dir === 'lent' ? `${x.person} возвращает долг` : `Вернуть долг · ${x.person}`, amount: r2(x.amount - x.paid), cur: x.cur, inc: x.dir === 'lent', paid: false, col: '--warn', icon: 'people' });
+  }
+  return ev.sort((a, b) => a.date - b.date);
+}
+/** неоплаченное: просрочено за прошлый месяц и всё на 30 дней вперёд */
+function upcomingEvents(daysAhead = 30) {
+  const t = sod(new Date()), list = [];
+  for (const k of [-1, 0, 1]) { const d = new Date(t.getFullYear(), t.getMonth() + k, 1); list.push(...monthEvents(d.getFullYear(), d.getMonth())); }
+  return list.filter((e) => !e.paid && dayDiff(e.date, t) <= daysAhead).sort((a, b) => a.date - b.date);
+}
+const billsSoon = () => upcomingEvents(3).filter((e) => e.type === 'bill').length;
+function evStatus(e) {
+  if (e.paid) return ['var(--muted)', e.inc ? 'получено' : 'оплачено'];
+  const d = dayDiff(e.date, new Date());
+  return d < 0 ? ['var(--expense)', `просрочено на ${-d} дн.`] : d === 0 ? ['var(--warn)', 'сегодня'] : d === 1 ? ['var(--warn)', 'завтра'] : ['var(--muted)', `через ${d} дн.`];
+}
+function evRow(e) {
+  const [sc, st] = evStatus(e), sub = e.type === 'bill' ? `${dm(e.date)} · ${accOf(e.b.acc).name}` : `${dm(e.date)} · долг`;
+  const act = e.type === 'bill' ? `data-act="evbill" data-id="${e.b.id}" data-y="${e.y}" data-m="${e.m}"` : `data-act="push" data-to="debt" data-id="${e.x.id}"`;
+  return `<button class="op ${e.paid ? 'paid' : ''}" ${act} style="--ic:var(${e.col})"><span class="ic">${ic(e.icon)}</span>
+    <span><span class="t">${esc(e.title)}</span><br><span class="s">${esc(sub)}</span></span>
+    <span class="a"><span class="${e.inc ? 'pos' : e.type === 'debt' ? '' : 'neg'} money">${fmt(e.inc ? e.amount : -e.amount, e.cur, { sign: e.inc })}</span><br><span class="evst" style="color:${sc}">${st}</span></span></button>`;
+}
+function calScreen() {
+  const now = new Date(), today = sod(now), base = new Date(now.getFullYear(), now.getMonth() + (S.calOff || 0), 1), y = base.getFullYear(), m = base.getMonth();
+  const dim = new Date(y, m + 1, 0).getDate(), ev = monthEvents(y, m), lead = (base.getDay() + 6) % 7;
+  const selD = S.calSel ? new Date(S.calSel) : null, sel = selD && selD.getFullYear() === y && selD.getMonth() === m ? selD : S.calOff ? base : today;
+  const uz = (list) => list.reduce((x, e) => x + conv(e.amount, e.cur, 'UZS'), 0);
+  const out = uz(ev.filter((e) => !e.inc)), inn = uz(ev.filter((e) => e.inc)), left = uz(ev.filter((e) => !e.inc && !e.paid));
+  const dotCol = (e) => (e.paid ? 'var(--faint)' : e.type === 'debt' ? 'var(--warn)' : e.inc ? 'var(--income)' : 'var(--expense)');
+  let cells = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((w, i) => `<span class="wd ${i > 4 ? 'we' : ''}">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= dim; d++) {
+    const date = new Date(y, m, d), de = ev.filter((e) => e.date.getDate() === d), diff = dayDiff(date, today);
+    const cls = [diff < 0 ? 'past' : '', diff === 0 ? 'today' : '', sod(sel).getTime() === date.getTime() ? 'sel' : ''].join(' ');
+    cells += `<button class="cday ${cls}" data-act="calsel" data-d="${date.getTime()}" aria-label="${d} ${MONTHS[m]}${de.length ? `, платежей: ${de.length}` : ''}">${d}<span class="cdots">${de.slice(0, 3).map((e) => `<i style="--dc:${dotCol(e)}"></i>`).join('')}</span></button>`;
+  }
+  const dayEv = ev.filter((e) => e.date.getDate() === sel.getDate()), up = upcomingEvents();
+  return `${backHdr('Календарь', 'платежи и поступления')}
+  <div class="calnav"><button class="iconbtn" data-act="calnav" data-d="-1" aria-label="Предыдущий месяц">${ic('back')}</button><b>${MNOM[m]} ${y}</b><button class="iconbtn" data-act="calnav" data-d="1" aria-label="Следующий месяц">${ic('right')}</button></div>
+  <div class="qa" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px"><div class="card"><span class="tiny muted">Платежи</span><b class="money" style="font-size:15px">${short(out)}</b></div><div class="card"><span class="tiny muted">Поступления</span><b class="money pos" style="font-size:15px">${short(inn)}</b></div><div class="card"><span class="tiny muted">Осталось оплатить</span><b class="money ${left ? 'neg' : ''}" style="font-size:15px">${short(left)}</b></div></div>
+  <div class="calgrid" role="grid" aria-label="${MNOM[m]} ${y}">${cells}</div>
+  <div class="calleg"><span><i style="background:var(--expense)"></i>платёж</span><span><i style="background:var(--income)"></i>поступление</span><span><i style="background:var(--warn)"></i>долг</span><span><i style="background:var(--faint)"></i>уже оплачено</span></div>
+  <div class="day"><span>${dayLabel(sel)}</span><span>${dayEv.length ? `${dayEv.length} ${dayEv.length === 1 ? 'событие' : dayEv.length < 5 ? 'события' : 'событий'}` : ''}</span></div>
+  <div class="oplist">${dayEv.map(evRow).join('') || '<div class="empty small" style="padding:14px">В этот день платежей нет</div>'}</div>
+  <div class="sec"><h3>Ближайшие 30 дней</h3><span class="small muted">${up.length ? `${short(uz(up.filter((e) => !e.inc)))} к оплате` : ''}</span></div>
+  <div class="oplist">${up.slice(0, 8).map(evRow).join('') || `<div class="empty">${ic('cal')}<b style="color:var(--text)">${S.bills.length ? 'Всё оплачено' : 'Платежей пока нет'}</b><span class="small">${S.bills.length ? 'На ближайший месяц ничего не осталось' : 'Добавьте аренду, кредит или подписку — календарь напомнит о них'}</span></div>`}</div>
+  <button class="btn" style="margin-top:6px" data-act="newbill">Новый платёж</button>`;
+}
 function opAmount(o) {
   if (o.kind === 'income') return { t: fmt(o.amount, o.cur, { sign: true }), cl: 'pos' };
   if (o.kind === 'expense') return { t: fmt(-o.amount, o.cur), cl: 'neg' };
@@ -1436,6 +1535,8 @@ function homeScreen() {
     <div class="trio"><div><span class="lbl"><i style="background:var(--income)"></i>Доходы</span><b class="money">${num(ms.inc, 'UZS', { round: true })}</b></div>
       <div><span class="lbl"><i style="background:var(--expense)"></i>Расходы</span><b class="money">${num(ms.exp, 'UZS', { round: true })}</b></div>
       <div><span class="lbl"><i style="background:var(--accent)"></i>Разница</span><b class="money acc">${num(ms.inc - ms.exp, 'UZS', { sign: true, round: true })}</b></div></div></div>
+  ${(() => { const e = upcomingEvents(7).find((x) => x.type === 'bill'); if (!e) return ''; const [sc, st] = evStatus(e);
+    return `<button class="listrow" style="margin-top:12px" data-act="push" data-to="cal"><span class="ri">${ic('cal')}</span><span><b>${esc(e.title)}</b><br><span class="tiny" style="color:${sc};font-weight:700">${st}</span><span class="tiny muted"> · ${dm(e.date)}</span></span><b class="money ${e.inc ? 'pos' : ''}" style="font-size:14px">${fmt(e.inc ? e.amount : -e.amount, e.cur, { sign: e.inc })}</b>${ic('right')}</button>`; })()}
   <div class="sec"><h3>Лимиты</h3><button class="link" data-act="push" data-to="limits">${limits.length ? 'Все лимиты' : 'Задать'}</button></div>
   ${limits.length ? '' : `<button class="listrow" data-act="push" data-to="limits"><span class="ri">${ic('pie')}</span><span><b>Лимитов пока нет</b><br><span class="tiny muted">Задайте сумму на месяц для кафе, такси или покупок</span></span><span></span>${ic('right')}</button>`}
   <div class="limits">${limits.map((l) => `<button class="limit" data-act="push" data-to="limit" data-id="${l.id}">${ring(l.r, 44, 5, ratioColor(l.r), Math.round(l.r * 100) + '%', 'lim-' + l.id)}<span class="chev">${ic('right')}</span>
@@ -1677,7 +1778,7 @@ function sideHTML() {
     <div class="slabel">Разделы</div>
     ${item('home', 'Главная', 'home')}${item('ops', 'Операции', 'list', cnt(nb.ops))}${item('analytics', 'Аналитика', 'chart', cnt(nb.analytics))}${item('accounts', 'Счета', 'wallet')}
     <div class="slabel">Деньги</div>
-    ${item('debts', 'Долги', 'people', cnt(nb.accounts))}${item('goal', 'Цели и резерв', 'target')}${item('limits', 'Лимиты', 'pie')}${item('ai', 'AI-помощник', 'spark')}${item('cal', 'Календарь', 'cal', '<span class="stag">скоро</span>')}
+    ${item('debts', 'Долги', 'people', cnt(nb.accounts))}${item('goal', 'Цели и резерв', 'target')}${item('limits', 'Лимиты', 'pie')}${item('ai', 'AI-помощник', 'spark')}${item('cal', 'Календарь', 'cal', cnt(billsSoon()))}
     <div class="slabel">Вид</div>
     ${item('tbpick', 'Нижнее меню', 'layout', `<span class="stag">${TB_STYLES.findIndex((x) => x[0] === TB) + 1} ${TB_STYLES.find((x) => x[0] === TB)[1]}</span>`)}
     <div class="sfoot"><button class="sme" data-act="sidego" data-to="profile"><span class="av">${esc((tgName() || 'R')[0].toUpperCase())}</span><span style="min-width:0"><b>${esc(me)}</b><span class="tiny">Профиль и настройки</span></span>${ic('right')}</button></div>
@@ -1780,7 +1881,7 @@ function sheetHTML() {
     const zero = o.to === 'zero';
     body = `<div class="grab"></div><div style="display:grid;justify-items:center;gap:8px;text-align:center"><span class="iconbtn" style="width:56px;height:56px;background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)">${ic(zero ? 'trash' : 'spark')}</span>
       <b style="font-size:20px">${zero ? (S.mine ? 'Очистить все записи?' : 'Начать с нуля?') : S.mine ? 'Вернуться к демо-данным?' : 'Вернуть демо-данные?'}</b>
-      <span class="muted small">${zero ? 'Удалятся все операции, долги, цели и лимиты. Счета останутся с нулевым балансом. Новые записи сохранятся на этом устройстве.' : S.mine ? 'Ваши записи на этом устройстве удалятся, вернутся примеры.' : 'Примеры вернутся к начальному виду.'}</span></div>
+      <span class="muted small">${zero ? 'Удалятся все операции, долги, цели, лимиты и платежи календаря. Счета останутся с нулевым балансом. Новые записи сохранятся на этом устройстве.' : S.mine ? 'Ваши записи на этом устройстве удалятся, вернутся примеры.' : 'Примеры вернутся к начальному виду.'}</span></div>
     <button class="btn ${zero || S.mine ? 'danger' : ''}" style="margin-top:16px" data-act="wipeok">${zero ? 'Да, начать с нуля' : 'Да, показать демо'}</button><button class="btn sec2" style="margin-top:8px" data-act="close">Отмена</button>`;
   } else if (o.type === 'newdebt') {
     const A = accOf(o.acc), v = amountVal(o.input), lent = o.dir === 'lent', ok = v > 0 && !!(o.person || '').trim();
@@ -1801,6 +1902,29 @@ function sheetHTML() {
     ${amountHTML(o.input, 'UZS')}
     ${keypad()}
     <div class="two"><button class="btn sec2" data-act="close">Отмена</button><button class="btn" data-act="newgoalok" ${ok ? '' : 'disabled'}>Создать цель</button></div>`;
+  } else if (o.type === 'bill') {
+    const b = S.bills.find((x) => x.id === o.id);
+    if (!b) { S.overlay = null; return ''; }
+    const dim = new Date(o.y, o.m + 1, 0).getDate(), date = new Date(o.y, o.m, Math.min(b.day, dim)), paid = billPaid(b, o.y, o.m), A = accOf(b.acc), inc = b.kind === 'income', c = catOf(b.cat);
+    const [sc, st] = evStatus({ date, paid, inc }), after = r2(bal(A) + (inc ? b.amount : -b.amount) * (A.cur === b.cur ? 1 : 0));
+    body = `<div class="grab"></div><div style="display:grid;justify-items:center;gap:6px;text-align:center"><span class="op" style="--ic:var(${c.col});display:block;width:auto;padding:0"><span class="ic" style="width:56px;height:56px;border-radius:18px">${ic(c.icon)}</span></span>
+      <b style="font-size:20px">${esc(b.title)}</b><span class="muted small">каждый месяц, ${b.day} числа · ${c.name}</span><div class="bigamt money ${inc ? 'pos' : 'neg'}">${fmt(inc ? b.amount : -b.amount, b.cur, { sign: inc })}</div></div>
+    <div class="card kv" style="background:var(--surface2);margin:14px 0"><div><span>${dm(date)} ${o.y}</span><b style="color:${sc}">${st}</b></div><div><span>Счёт</span><b>${accName(A)}</b></div>${paid ? '' : `<div><span>Баланс после</span><b class="money">${fmt(bal(A), A.cur)} → ${fmt(after, A.cur)}</b></div>`}</div>
+    ${paid ? '' : `<button class="btn" data-act="billpay" data-id="${b.id}" data-y="${o.y}" data-m="${o.m}">${inc ? 'Отметить полученным' : 'Оплатить и записать расход'}</button>`}
+    <div class="two" style="margin-top:8px"><button class="btn sec2" data-act="billamt" data-id="${b.id}">Изменить сумму</button><button class="btn ghost-danger" data-act="billdel" data-id="${b.id}">Удалить</button></div>
+    ${paid || b.auto ? '' : '<p class="tiny muted" style="text-align:center;margin:10px 0 0">Операция появится в списке, баланс счёта пересчитается. 5 секунд можно отменить.</p>'}`;
+  } else if (o.type === 'newbill') {
+    const A = accOf(o.acc), v = amountVal(o.input), inc = o.kind === 'income', ok = v > 0 && !!(o.name || '').trim();
+    body = `<div class="grab"></div><b style="font-size:18px">Новый платёж</b>
+    <input class="comment" id="bname" placeholder="${inc ? 'Например, «Зарплата» или «Аренда от жильцов»' : 'Например, «Кредит» или «Интернет»'}" value="${esc(o.name || '')}" autocomplete="off" maxlength="32" aria-label="Название платежа" style="margin-top:12px">
+    <div class="seg" role="group" aria-label="Вид" style="--segc:${inc ? 'var(--income)' : 'var(--expense)'}"><button class="${inc ? '' : 'on'}" data-act="nbset" data-k="kind" data-v="expense">Платёж</button><button class="${inc ? 'on' : ''}" data-act="nbset" data-k="kind" data-v="income">Поступление</button></div>
+    <div class="cats" style="margin-top:12px">${CATS[inc ? 'income' : 'expense'].map((c) => `<button class="cat ${o.cat === c.id ? 'on' : ''}" data-act="nbset" data-k="cat" data-v="${c.id}"><span class="cc">${ic(c.icon)}</span>${c.name}</button>`).join('')}</div>
+    <div class="stepper" role="group" aria-label="День месяца"><button data-act="nbday" data-d="-1" aria-label="Раньше">−</button><b>Каждый месяц, ${o.day} числа</b><button data-act="nbday" data-d="1" aria-label="Позже">+</button></div>
+    <p class="small muted" style="margin:10px 0 0">${inc ? 'На какой счёт приходит' : 'С какого счёта платите'}</p>
+    <div class="accchips">${S.accounts.map((a) => `<button class="${a.id === A.id ? 'on' : ''}" data-act="nbset" data-k="acc" data-v="${a.id}"><b>${a.name}</b><span>${a.cur}</span></button>`).join('')}</div>
+    ${amountHTML(o.input, A.cur)}
+    ${keypad()}
+    <div class="two"><button class="btn sec2" data-act="close">Отмена</button><button class="btn" data-act="newbillok" ${ok ? '' : 'disabled'}>Добавить</button></div>`;
   } else if (o.type === 'newacc') {
     const v = amountVal(o.input), ok = !!(o.name || '').trim(), cash = o.kind === 'cash';
     body = `<div class="grab"></div><b style="font-size:18px">Новый счёт</b>
@@ -1854,7 +1978,7 @@ const TB_STYLES = [['sliding', 'Sliding bar', 'полоска едет к вкл
 const TB_KEY = 'who-wallet-tabbar-style-v2';
 let TB = (() => { try { const v = localStorage.getItem(TB_KEY); return TB_STYLES.some((x) => x[0] === v) ? v : 'expandable'; } catch (e) { return 'expandable'; } })();
 const TAB_FILLED = { home: 'home', ops: 'ops', analytics: 'chart', accounts: 'wallet' };
-const DOCK_MENU = [['add', 'Новая операция', 'plus'], ['debts', 'Долги', 'people'], ['goal', 'Цели и резерв', 'target'], ['ai', 'AI-помощник', 'spark'], ['profile', 'Настройки', 'gear']];
+const DOCK_MENU = [['add', 'Новая операция', 'plus'], ['debts', 'Долги', 'people'], ['goal', 'Цели и резерв', 'target'], ['cal', 'Календарь', 'calf'], ['ai', 'AI-помощник', 'spark'], ['profile', 'Настройки', 'gear']];
 let dockOpen = false;
 /** меню «ещё» над доком: открыть или закрыть с анимацией */
 function setDock(open) {
@@ -1909,6 +2033,7 @@ function updateTabbar() {
   const more = bar.querySelector('.tb-more'), mn = TB === 'expandable' ? nb.accounts : 0;
   more.querySelector('.tbs').innerHTML = tabBadge('more', mn); more.setAttribute('aria-label', mn ? `Ещё, ${BADGE_SAYS.accounts(mn)}` : 'Ещё');
   const dd = document.querySelector('#dockMenu [data-to="debts"] .tbs'); if (dd) dd.innerHTML = nb.accounts ? `<span class="rbadge">${nb.accounts}</span>` : '';
+  const dc = document.querySelector('#dockMenu [data-to="cal"] .tbs'), bs = billsSoon(); if (dc) dc.innerHTML = bs ? `<span class="rbadge">${bs}</span>` : '';
   if (S.stack.length) setDock(false);
   if (active) { moveInd(!lastActive); lastActive = active; }
 }
@@ -2097,7 +2222,7 @@ function closeWallet(go) {
 }
 function renderScreen(opts) {
   const v = view(), screen = document.getElementById('screen'), device = document.getElementById('device');
-  const map = { home: homeScreen, ops: opsScreen, analytics: analyticsScreen, accounts: accountsScreen, limit: () => limitScreen(v.id), limits: limitsScreen, op: () => opScreen(v.id), debts: debtsScreen, debt: () => debtScreen(v.id), goal: goalScreen, ai: aiScreen, profile: profileScreen };
+  const map = { home: homeScreen, ops: opsScreen, analytics: analyticsScreen, accounts: accountsScreen, limit: () => limitScreen(v.id), limits: limitsScreen, cal: calScreen, op: () => opScreen(v.id), debts: debtsScreen, debt: () => debtScreen(v.id), goal: goalScreen, ai: aiScreen, profile: profileScreen };
   markSeen(v);
   const key = v.s + ':' + (v.id ?? ''), same = key === lastKey, st = screen.scrollTop;
   screen.innerHTML = map[v.s]();
@@ -2262,7 +2387,6 @@ const handlers = {
   },
   sidego: (d) => {
     haptic();
-    if (d.to === 'cal') { closeSide(); toast('<b>Календарь платежей появится в следующей версии прототипа</b>'); return; }
     if (d.to === 'tbpick') { closeSide(() => { S.overlay = { type: 'tbpick' }; render({ overlayOnly: true }); }); return; }
     const inWallet = S.tab === 'accounts' && !S.stack.length, isTab = TABS.some((t) => t && t[0] === d.to);
     if (d.to === 'accounts' && !inWallet) { const src = tapEl; closeSide(); openWallet(src); return; }
@@ -2278,6 +2402,10 @@ const handlers = {
     if (u.type === 'restore') S.ops.push(u.op);
     if (u.type === 'edit') Object.assign(S.ops.find((o) => o.id === u.id) || {}, u.prev);
     if (u.type === 'snap') { S.debts = u.debts; S.ops = u.ops; S.goals = u.goals; }
+    if (u.type === 'billpay') { S.ops = S.ops.filter((x) => x.id !== u.opId); delete S.billDone[u.key]; }
+    if (u.type === 'billdel') S.bills = S.bills.filter((x) => x.id !== u.id);
+    if (u.type === 'billrestore') S.bills.splice(u.i, 0, u.bill);
+    if (u.type === 'billamt') { const b = S.bills.find((x) => x.id === u.id); if (b) b.amount = u.prev; }
     if (u.type === 'budget') { if (u.prev == null) delete S.budgets[u.cat]; else S.budgets[u.cat] = u.prev; }
     if (u.type === 'accdel') S.accounts = S.accounts.filter((a) => a.id !== u.id || S.ops.some((x) => x.acc === a.id || x.to === a.id));
     clearInterval(toastTimer); S.undo = null; haptic(); render({ anim: false }); toast('<b>Отменено</b><span class="tiny muted">всё вернулось как было</span>');
@@ -2326,6 +2454,7 @@ const handlers = {
   negback: () => { S.overlay = S.overlay.parent; render({ overlayOnly: true }); },
   amountok: () => {
     const o = S.overlay, v = amountVal(o.input), t = o.target; S.overlay = null; haptic();
+    if (t.kind === 'bill') { const b = S.bills.find((x) => x.id === t.id); if (!b) return; const prev = b.amount; b.amount = v; render({ anim: false }); toast(`<b>Сумма платежа изменена</b><span class="tiny muted">${esc(b.title)} · было ${fmt(prev, b.cur)}</span>`, { type: 'billamt', id: b.id, prev }); return; }
     if (t.kind === 'limit') { const prev = S.budgets[t.id]; S.budgets[t.id] = v; render({ anim: false }); toast(`<b>${prev ? 'Лимит изменён' : 'Лимит задан'}</b><span class="tiny muted">${catOf(t.id).name} · ${fmt(v, 'UZS', { round: true })} в месяц</span>`, { type: 'budget', cat: t.id, prev }); return; }
     if (t.kind === 'op') { const x = S.ops.find((y) => y.id === t.id), prev = { amount: x.amount, toAmount: x.toAmount }; x.amount = v; if (x.kind === 'transfer') x.toAmount = r2(conv(v, x.cur, accOf(x.to).cur)); render({ anim: false }); toast(`<b>Сумма изменена</b><span class="tiny muted">было ${fmt(prev.amount, x.cur)} · балансы пересчитаны</span>`, { type: 'edit', id: x.id, prev }); }
   },
@@ -2355,6 +2484,33 @@ const handlers = {
     S.ops.push({ id: S.nextId++, kind: 'debt', sign: lent ? -1 : 1, debt: id, title: `${lent ? 'Дал в долг' : 'Взял в долг'} · ${person}`, amount: v, cur: A.cur, acc: A.id, date: new Date() });
     S.debtTab = o.dir; S.overlay = null; haptic(); render({ anim: false });
     toast(`<b>Долг записан</b><span class="tiny muted">${esc(person)} · ${fmt(v, A.cur)} · баланс ${A.name} ${lent ? 'уменьшился' : 'увеличился'}</span>`, u);
+  },
+  calnav: (d) => { S.calOff = (S.calOff || 0) + Number(d.d); S.calSel = null; haptic(); render({ anim: false }); },
+  calsel: (d) => { S.calSel = Number(d.d); haptic(); render({ anim: false }); },
+  evbill: (d) => { S.overlay = { type: 'bill', id: +d.id, y: +d.y, m: +d.m }; render({ overlayOnly: true }); },
+  billpay: (d) => {
+    const b = S.bills.find((x) => x.id === +d.id); if (!b) return;
+    const y = +d.y, m = +d.m, now = new Date(), plan = new Date(y, m, Math.min(b.day, new Date(y, m + 1, 0).getDate()), 12);
+    const date = plan < now && (y !== now.getFullYear() || m !== now.getMonth()) ? plan : now; // за прошлый месяц — датой платежа, иначе сегодня
+    const op = { id: S.nextId++, kind: b.kind, cat: b.cat, title: b.title, comment: 'по календарю', amount: b.amount, cur: b.cur, acc: b.acc, date }, key = billKey(b, y, m);
+    S.ops.push(op); S.billDone[key] = true; S.justAdded = op.id; S.overlay = null; haptic(); render({ anim: false });
+    toast(`<b>${b.kind === 'income' ? 'Поступление записано' : 'Платёж записан'}</b><span class="tiny muted">${esc(b.title)} · ${fmt(b.amount, b.cur)} · ${accOf(b.acc).name}</span>`, { type: 'billpay', opId: op.id, key });
+  },
+  billamt: (d) => { const b = S.bills.find((x) => x.id === +d.id); S.overlay = { type: 'amount', title: `Сумма: ${b.title}`, hint: `Сейчас ${fmt(b.amount, b.cur)} каждый месяц`, ok: 'Сохранить', input: '', cur: b.cur, target: { kind: 'bill', id: b.id } }; render({ overlayOnly: true }); },
+  billdel: (d) => {
+    const i = S.bills.findIndex((x) => x.id === +d.id); if (i < 0) return; const [b] = S.bills.splice(i, 1);
+    S.overlay = null; haptic(); render({ anim: false });
+    toast(`<b>Платёж удалён из календаря</b><span class="tiny muted">${esc(b.title)} · записанные операции остались</span>`, { type: 'billrestore', bill: b, i });
+  },
+  newbill: () => { const t = new Date(); S.overlay = { type: 'newbill', name: '', kind: 'expense', cat: 'rent', day: t.getDate(), acc: S.accounts[0].id, input: '' }; render({ overlayOnly: true }); },
+  nbset: (d) => { const o = S.overlay; o[d.k] = d.v; if (d.k === 'kind') o.cat = d.v === 'income' ? 'salary' : 'rent'; haptic(); render({ overlayOnly: true }); },
+  nbday: (d) => { const o = S.overlay; o.day = ((o.day - 1 + Number(d.d) + 31) % 31) + 1; haptic(); render({ overlayOnly: true }); },
+  newbillok: () => {
+    const o = S.overlay, name = (o.name || '').trim(), v = amountVal(o.input); if (!name || !(v > 0)) return;
+    const t = new Date(), id = S.nextBill++, A = accOf(o.acc);
+    S.bills.push({ id, title: name, kind: o.kind, cat: o.cat, amount: v, cur: A.cur, acc: A.id, day: o.day, start: +new Date(t.getFullYear(), t.getMonth(), 1) });
+    S.overlay = null; haptic(); render({ anim: false });
+    toast(`<b>Платёж добавлен в календарь</b><span class="tiny muted">${esc(name)} · ${fmt(v, A.cur)} · ${o.day} числа</span>`, { type: 'billdel', id });
   },
   newacc: () => { const used = S.accounts.map((a) => a.cc); S.overlay = { type: 'newacc', name: '', kind: 'card', cur: 'UZS', num: '', cc: CARD_COLORS.find((c) => !used.includes(c)) || CARD_COLORS[S.accounts.length % CARD_COLORS.length], input: '' }; render({ overlayOnly: true }); },
   naset: (d) => { S.overlay[d.k] = d.v; haptic(); render({ overlayOnly: true }); },
@@ -2391,6 +2547,7 @@ function captureInputs() {
   if (o.type === 'add' && get('comment')) o.comment = get('comment').value;
   if (o.type === 'newdebt' && get('person')) o.person = get('person').value;
   if (o.type === 'newgoal' && get('gname')) o.name = get('gname').value;
+  if (o.type === 'newbill' && get('bname')) o.name = get('bname').value;
   if (o.type === 'newacc') { if (get('aname')) o.name = get('aname').value; if (get('anum')) o.num = get('anum').value.replace(/\D/g, '').slice(0, 4); }
 }
 function scrollChat() { const sc = document.getElementById('screen'); sc.scrollTop = sc.scrollHeight; }
@@ -2404,6 +2561,7 @@ device.addEventListener('click', (e) => {
 });
 device.addEventListener('input', (e) => {
   const o = S.overlay;
+  if (o && o.type === 'newbill' && e.target.id === 'bname') { o.name = e.target.value; const b = document.querySelector('[data-act="newbillok"]'); if (b) b.disabled = !(amountVal(o.input) > 0 && o.name.trim()); return; }
   if (o && o.type === 'newacc' && (e.target.id === 'aname' || e.target.id === 'anum')) { // карта в предпросмотре меняется сразу, без перерисовки поля
     if (e.target.id === 'anum') { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); o.num = e.target.value; } else o.name = e.target.value;
     const nm = document.getElementById('nacc-name'), kd = document.getElementById('nacc-kind'), b = document.querySelector('[data-act="newaccok"]');
@@ -2443,10 +2601,10 @@ document.addEventListener('keydown', (e) => {
   if (dockOpen && !S.overlay && e.key === 'Escape') { setDock(false); return; }
   if (!S.overlay) return;
   if (e.key === 'Escape') { handlers.close(); return; }
-  if (!['add', 'amount', 'alloc', 'dpay', 'newdebt', 'newgoal', 'newacc'].includes(S.overlay.type) || e.target.tagName === 'INPUT') return;
+  if (!['add', 'amount', 'alloc', 'dpay', 'newdebt', 'newgoal', 'newacc', 'newbill'].includes(S.overlay.type) || e.target.tagName === 'INPUT') return;
   captureInputs();
   if (/^\d$/.test(e.key)) typeKey(e.key); else if (e.key === ',' || e.key === '.') typeKey(','); else if (e.key === 'Backspace') typeKey('⌫');
-  else if (e.key === 'Enter') { const b = document.querySelector('.sheet [data-act="save"], .sheet [data-act="amountok"], .sheet [data-act="allocok"], .sheet [data-act="dpayok"], .sheet [data-act="newdebtok"], .sheet [data-act="newgoalok"], .sheet [data-act="newaccok"]'); if (b && !b.disabled) b.click(); }
+  else if (e.key === 'Enter') { const b = document.querySelector('.sheet [data-act="save"], .sheet [data-act="amountok"], .sheet [data-act="allocok"], .sheet [data-act="dpayok"], .sheet [data-act="newdebtok"], .sheet [data-act="newgoalok"], .sheet [data-act="newaccok"], .sheet [data-act="newbillok"]'); if (b && !b.disabled) b.click(); }
 });
 
 // снимки экранов для отчёта: адрес вида #shot-… открывает нужное состояние без анимаций
@@ -2457,6 +2615,8 @@ const SHOT = {
   'shot-side': [() => handlers.side()],
   'shot-newacc': [() => { S.tab = 'accounts'; render({ anim: false }); handlers.newacc(); S.overlay.name = 'Kapitalbank'; S.overlay.num = '5214'; }, ...keys('2500000')],
   'shot-limits': [() => handlers.push({ to: 'limits' })],
+  'shot-cal': [() => handlers.push({ to: 'cal' })],
+  'shot-newbill': [() => { handlers.push({ to: 'cal' }); handlers.newbill(); S.overlay.name = 'Кредит Kapitalbank'; S.overlay.cat = 'shop'; S.overlay.day = 15; }, ...keys('1200000')],
   'shot-tbpick': [() => handlers.tbopen()],
   'shot-dock': [() => { TB = 'expandable'; applyTbStyle(); updateTabbar(); setDock(true); }],
   'shot-zero': [() => { S = zeroState(); render({ anim: false }); }],
