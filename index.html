@@ -7,7 +7,7 @@
 <script>
 /* Номер сборки. При обновлении меняйте его здесь и в version.txt — тогда Telegram не покажет старую копию из кэша. */
 (function () {
-  var BUILD = '2026-12-07.2';
+  var BUILD = '2026-12-07.3';
   window.WW_BUILD = BUILD;
   try {
     if (!window.fetch || !window.URL || !/^https?:$/.test(location.protocol)) return;
@@ -400,6 +400,26 @@ svg.i.sm { width: 14px; height: 14px; stroke-width: 2.6; }
 .chips button.on { background: var(--accent); color: var(--on-accent); }
 .day { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--muted); margin: 18px 0 6px; }
 .oplist .op { background: var(--surface); border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; }
+/* настройки: сообщение бота и экран входа */
+.tgmsg { background: var(--surface2); border-radius: 16px 16px 16px 6px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; display: grid; gap: 2px; }
+.tgmsg .from { font-size: 12px; font-weight: 800; color: var(--info); }
+.tgmsg .tm { justify-self: end; font-size: 11px; color: var(--faint); }
+.lock { position: absolute; inset: 0; z-index: 60; background: var(--bg); display: grid; align-content: center; justify-items: center; gap: 12px; padding: 24px 20px; text-align: center; animation: fade .2s ease-out; }
+.lock .logo { width: 64px; height: 64px; border-radius: 20px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.lock .logo svg.i { width: 30px; height: 30px; }
+.lock h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.pindots { display: flex; gap: 16px; margin: 8px 0 12px; }
+.pindots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); transition: background .15s, border-color .15s; }
+.pindots i.on { background: var(--text); border-color: var(--text); }
+.pindots.err { animation: shake .4s; }
+.pindots.err i { border-color: var(--expense); }
+@keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+.pinpad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px 22px; justify-content: center; }
+.pinpad button { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); font-size: 26px; font-weight: 700; display: grid; place-items: center; transition: background .1s; }
+.pinpad button:active { background: var(--line); }
+.pinpad button.ghost { background: none; color: var(--accent); }
+.pinpad button svg.i { width: 26px; height: 26px; }
+.lock .link { margin-top: 6px; }
 /* календарь платежей */
 .calnav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
 .calnav b { font-size: 17px; font-weight: 800; }
@@ -588,6 +608,7 @@ html.no-anim .device { width: 390px; height: 844px; min-height: 0; border-radius
       <li>Аналитика → «Спросить» → AI-помощник отвечает по этим же данным.</li>
       <li><b>Бейджи на нижнем меню:</b> «Операции» — сколько новых записей (в списке они отмечены точкой), «Счета» — долги с просрочкой или сроком в ближайшие 3 дня, точка на «Аналитике» — лимит категории исчерпан. Бейдж гаснет, когда раздел открыт. Добавьте расход на главной — счётчик на «Операциях» подпрыгнет.</li>
       <li><b>Боковое меню:</b> кнопка ☰ слева вверху → плавающая панель со всеми разделами, бейджами и профилем. Закрывается крестиком, тапом мимо панели или свайпом влево.</li>
+      <li><b>Настройки:</b> Профиль → основная валюта, ежедневный отчёт (с предпросмотром сообщения бота) и вход в приложение: Face ID через Telegram или PIN-код.</li>
       <li><b>Календарь платежей:</b> ☰ → «Календарь» или «⋯» в доке. Сетка месяца с точками в дни платежей, ближайшие 30 дней, «Оплатить» сразу записывает расход; свои регулярные платежи — «Новый платёж».</li>
       <li><b>Новый счёт:</b> Счета → «+» или «Новый счёт»: название, карта или наличные, валюта, цвет и стартовый баланс. Карта собирается на глазах.</li>
       <li><b>Лимиты:</b> Главная → «Все лимиты» (или ☰ → «Лимиты»): все лимиты месяца, задать лимит любой категории, изменить или удалить.</li>
@@ -1126,7 +1147,7 @@ const P = {
   people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3 3 0 0 1 0 6M18 14c2.2.6 3.5 2.6 3.5 5',
   eye: 'M2.5 12C5 7.5 8.2 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.7 6.5-9.5 6.5S5 16.5 2.5 12zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   eyeoff: 'M3 3l18 18M10.6 6.1A9 9 0 0 1 12 6c3.8 0 7 2 9.5 6-1 1.7-2.1 3-3.3 4M6.6 7.6C5 8.7 3.6 10.2 2.5 12c2.5 4.5 5.7 6.5 9.5 6.5 1.6 0 3-.3 4.3-1',
-  menu: 'M4 7h16M4 12h16M4 17h10', layout: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 15h16M9 17.5h.01M12 17.5h.01M15 17.5h.01', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0', cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chev: 'M7 10l5 5 5-5',
+  menu: 'M4 7h16M4 12h16M4 17h10', faceid: 'M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.5 1.2 3.5 1.2 5 0', layout: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 15h16M9 17.5h.01M12 17.5h.01M15 17.5h.01', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0', cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chev: 'M7 10l5 5 5-5',
   cart: 'M3 5h3l2.5 10h10l2-7H7.5M10 20h.01M17 20h.01', car: 'M4 16v-3l2.5-5h11l2.5 5v3zM4 16v2M20 16v2M7.5 13h.01M16.5 13h.01', cup: 'M5 8h11v5a5.5 5.5 0 0 1-11 0zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16M6 21h9',
   bag: 'M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1', house: 'M4 11l8-7 8 7v9h-5v-5h-6v5H4z', bulb: 'M9.5 17h5M10.5 20.5h3M8.5 14c-2-1.4-3-3.5-2.4-5.8a6 6 0 0 1 11.8 0c.6 2.3-.4 4.4-2.4 5.8z',
   heart: 'M12 20c-6-4-9-7.4-9-11a4.6 4.6 0 0 1 9-1.6A4.6 4.6 0 0 1 21 9c0 3.6-3 7-9 11z', star: 'M12 3.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.7l6-.7z',
@@ -1403,6 +1424,89 @@ function ring(r, size, sw, color, label, k) {
 }
 const bigRing = (r, size, sw, color, k, big, small) => `<div class="bigring" style="width:${size}px;height:${size}px">${ring(r, size, sw, color, '', k)}<div><div style="font-size:${Math.round(size / 5)}px;font-weight:800;line-height:1.1">${big}</div><div class="small muted">${small}</div></div></div>`;
 const fill = (pct, k, style = '') => `<span data-w="${Math.max(0, Math.min(100, pct)).toFixed(1)}%" data-k="${k}" style="width:0;${style}"></span>`;
+// ================= настройки (хранятся на этом телефоне, отдельно от записей) =================
+const PREFS_KEY = 'who-wallet-prefs';
+let PREFS = (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { return {}; } })();
+const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { /* не сохранится */ } };
+const CUR_NAME = { UZS: 'Узбекский сум', USD: 'Доллар США', EUR: 'Евро', RUB: 'Российский рубль' };
+const REPORT_TIMES = ['19:00', '20:00', '21:00', '22:00'];
+const reportLabel = () => (PREFS.report === false ? 'выключен' : PREFS.reportTime || '21:00');
+const lockLabel = () => (PREFS.lock === 'pin' ? 'PIN-код' : PREFS.lock === 'bio' ? bioName() : 'без защиты');
+/* Face ID / отпечаток — через BiometricManager Telegram (версия 7.2+), в браузере недоступно */
+let bioState = null; // null — ещё не проверяли; иначе { ok, type }
+const tgBio = () => { try { const w = window.Telegram && window.Telegram.WebApp; return w && w.BiometricManager && (!w.isVersionAtLeast || w.isVersionAtLeast('7.2')) ? w.BiometricManager : null; } catch (e) { return null; } };
+const bioName = () => (bioState && bioState.type === 'finger' ? 'отпечаток пальца' : 'Face ID');
+function bioInit(cb) {
+  const bm = tgBio(); if (!bm) { bioState = { ok: false }; cb(null); return; }
+  const done = () => { bioState = { ok: !!bm.isBiometricAvailable, type: bm.biometricType }; cb(bm.isBiometricAvailable ? bm : null); };
+  try { if (bm.isInited) done(); else bm.init(done); } catch (e) { bioState = { ok: false }; cb(null); }
+}
+/** хэш PIN-кода: SHA-256, если есть, иначе простой (это прототип, PIN хранится только на телефоне) */
+async function pinHash(pin) {
+  const text = 'who-wallet:' + pin;
+  try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 5381; for (const ch of text) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return 'd' + h.toString(16); }
+}
+/** сводка дня — так бот пришлёт ежедневный отчёт */
+function reportPreview() {
+  const t = sod(new Date()), today = S.ops.filter((o) => sod(o.date).getTime() === t.getTime());
+  const exp = today.filter((o) => o.kind === 'expense'), inc = today.filter((o) => o.kind === 'income');
+  const sum = (l) => l.reduce((x, o) => x + opUZS(o), 0), cats = [...new Set(exp.map((o) => catOf(o.cat).name))].slice(0, 3);
+  const over = overCats().map((k) => catOf(k).name), next = upcomingEvents(2)[0];
+  return `<div class="tgmsg"><span class="from">Who Wallet</span><b>Итоги дня · ${dm(t)}</b>
+    <span>Расходы: <b class="money">${fmt(sum(exp), 'UZS', { round: true })}</b>${cats.length ? ` (${cats.join(', ')})` : ''}</span>
+    <span>Доходы: <b class="money">${fmt(sum(inc), 'UZS', { round: true })}</b></span>
+    <span>На всех счетах: <b class="money">${fmt(conv(totalUZS(), 'UZS', PREFS.cur || 'UZS'), PREFS.cur || 'UZS', { round: true })}</b></span>
+    ${over.length ? `<span>Лимит исчерпан: ${over.join(', ')}</span>` : ''}${next ? `<span>Скоро: ${esc(next.title)}, ${evStatus(next)[1]}</span>` : ''}
+    <span class="tm">${PREFS.reportTime || '21:00'}</span></div>`;
+}
+// ---- экран входа ----
+let LOCK = null, hiddenAt = 0;
+function showLock() {
+  if (document.getElementById('lock') || !(PREFS.lock === 'pin' || PREFS.lock === 'bio')) return;
+  const el = document.createElement('div'); el.id = 'lock'; el.className = 'lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Вход в Who Wallet');
+  document.getElementById('device').appendChild(el);
+  LOCK = { input: '', tries: 0, until: 0, err: false, forgot: false, msg: '' };
+  renderLock();
+  if (PREFS.lock === 'bio') bioUnlock();
+}
+function hideLock() { const el = document.getElementById('lock'); if (el) el.remove(); LOCK = null; }
+function renderLock() {
+  const el = document.getElementById('lock'); if (!el || !LOCK) return;
+  const bio = PREFS.lock === 'bio', wait = Math.max(0, Math.ceil((LOCK.until - Date.now()) / 1000));
+  if (LOCK.forgot) {
+    el.innerHTML = `<span class="logo">${ic('lock')}</span><h2>Забыли PIN-код?</h2><p class="small muted" style="max-width:300px;margin:0">Записи хранятся только на этом телефоне, поэтому восстановить PIN нельзя. Сброс удалит ваши записи с этого устройства и выключит защиту.</p>
+      <button class="btn danger" style="max-width:300px" data-act="lockreset">Сбросить и удалить записи</button><button class="btn sec2" style="max-width:300px" data-act="lockback">Отмена</button>`;
+    return;
+  }
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', bio ? 'bio' : '', '0', '⌫'];
+  el.innerHTML = `<span class="logo">${ic('wallet')}</span><h2>Who Wallet</h2>
+    <p class="small muted" style="margin:0">${LOCK.msg || (bio ? `Войдите по ${bioName() === 'Face ID' ? 'Face ID' : 'отпечатку пальца'}` : wait ? `Слишком много попыток. Подождите ${wait} с` : 'Введите PIN-код')}</p>
+    ${bio ? `<button class="btn" style="max-width:300px;margin-top:10px" data-act="lockbio">${ic('faceid')} Войти</button>` : `<div class="pindots ${LOCK.err ? 'err' : ''}" aria-label="Введено цифр: ${LOCK.input.length} из 4">${[0, 1, 2, 3].map((i) => `<i class="${i < LOCK.input.length ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="pinpad">${keys.map((k) => (k === '' ? '<span></span>' : k === 'bio' ? `<button class="ghost" data-act="lockbio" aria-label="${bioName()}">${ic('faceid')}</button>` : `<button class="${k === '⌫' ? 'ghost' : ''}" data-act="lockkey" data-k="${k}" aria-label="${k === '⌫' ? 'Стереть' : k}" ${wait ? 'disabled' : ''}>${k === '⌫' ? ic('bksp') : k}</button>`)).join('')}</div>
+    <button class="link" data-act="lockforgot">Забыли PIN-код?</button>`}`;
+}
+function bioUnlock() {
+  bioInit((bm) => {
+    if (!bm) { hideLock(); toast(`<b>${bioName()} здесь недоступен</b><span class="tiny muted">Защита работает в Telegram на телефоне</span>`); return; }
+    try { bm.authenticate({ reason: 'Вход в Who Wallet' }, (ok) => { if (ok) { hideLock(); haptic(); } else if (LOCK) { LOCK.msg = 'Не получилось. Нажмите «Войти», чтобы попробовать ещё раз'; renderLock(); } }); }
+    catch (e) { hideLock(); }
+  });
+}
+async function lockKey(k) {
+  if (!LOCK || LOCK.until > Date.now()) return;
+  LOCK.err = false; LOCK.msg = '';
+  if (k === '⌫') LOCK.input = LOCK.input.slice(0, -1); else if (LOCK.input.length < 4) LOCK.input += k;
+  haptic(); renderLock();
+  if (LOCK.input.length < 4) return;
+  const ok = (await pinHash(LOCK.input)) === PREFS.pinHash;
+  if (!LOCK) return;
+  if (ok) { hideLock(); return; }
+  LOCK.tries++; LOCK.input = ''; LOCK.err = true;
+  if (LOCK.tries >= 5) { LOCK.tries = 0; LOCK.until = Date.now() + 30000; const tick = setInterval(() => { if (!LOCK || LOCK.until <= Date.now()) clearInterval(tick); renderLock(); }, 1000); }
+  else LOCK.msg = `Неверный PIN-код. Осталось попыток: ${5 - LOCK.tries}`;
+  renderLock();
+}
 // ================= календарь платежей =================
 const billKey = (b, y, m) => `${b.id}:${y}-${m}`;
 /** оплачен ли платёж в этом месяце: отмечен вручную или (для auto) есть операция той же категории и близкой суммы */
@@ -1750,7 +1854,7 @@ function profileScreen() {
   <button class="listrow" data-act="tbopen"><span class="ri">${ic('layout')}</span><span><b>Нижнее меню</b><br><span class="tiny muted">${TB_STYLES.findIndex((x) => x[0] === TB) + 1} ${TB_STYLES.find((x) => x[0] === TB)[1]} · ${TB_STYLES.length} стилей</span></span><span></span>${ic('right')}</button>
   <div class="small muted" style="font-weight:700;margin:16px 0 8px">Язык</div>
   <div class="seg"><button class="on">Русский</button><button data-act="toast" data-msg="Узбекский язык появится в следующей версии прототипа">O‘zbekcha</button></div>
-  <div style="margin-top:18px">${[['coin', 'Основная валюта', 'UZS'], ['bell', 'Ежедневный отчёт', '21:00'], ['lock', 'Вход в приложение', 'Face ID'], ['globe', 'О приложении', 'сборка ' + window.WW_BUILD]].map(([i, t, v]) => `<button class="listrow" data-act="toast" data-msg="«${t}» — в следующей версии прототипа"><span class="ri">${ic(i)}</span><b>${t}</b><span class="small muted">${v}</span>${ic('right')}</button>`).join('')}</div>
+  <div style="margin-top:18px">${[['coin', 'Основная валюта', PREFS.cur || 'UZS', 'setsheet', 'cur'], ['bell', 'Ежедневный отчёт', reportLabel(), 'setsheet', 'report'], ['lock', 'Вход в приложение', lockLabel(), 'setsheet', 'lock'], ['globe', 'О приложении', 'сборка ' + window.WW_BUILD, 'toast', '']].map(([i, t, v, act, k]) => `<button class="listrow" data-act="${act}" data-k="${k}" data-msg="Who Wallet · прототип Mini App · сборка ${window.WW_BUILD}"><span class="ri">${ic(i)}</span><b>${t}</b><span class="small muted">${v}</span>${ic('right')}</button>`).join('')}</div>
   <div class="small muted" style="font-weight:700;margin:16px 0 8px">Данные</div>
   <div class="card" style="display:grid;gap:10px">
     <span class="small muted">${S.mine ? 'Вы ведёте свои записи. Они хранятся только на этом устройстве и не попадают в бота.' : 'Сейчас показаны демо-данные. Можно начать с нуля и вносить свои доходы, расходы и долги.'}</span>
@@ -1902,6 +2006,35 @@ function sheetHTML() {
     ${amountHTML(o.input, 'UZS')}
     ${keypad()}
     <div class="two"><button class="btn sec2" data-act="close">Отмена</button><button class="btn" data-act="newgoalok" ${ok ? '' : 'disabled'}>Создать цель</button></div>`;
+  } else if (o.type === 'setcur') {
+    const cur = PREFS.cur || 'UZS';
+    body = `<div class="grab"></div><b style="font-size:18px">Основная валюта</b><p class="small muted" style="margin:4px 0 0">В ней показан общий баланс на Главной и в отчёте. Счета остаются в своих валютах.</p>
+    <div class="opts">${['UZS', 'USD', 'EUR', 'RUB'].map((c) => `<button class="opt ${cur === c ? 'on' : ''}" data-act="setcur" data-c="${c}" aria-pressed="${cur === c}"><span class="rd"></span><span><b>${CUR_NAME[c]} · ${SIGN[c]}</b><span class="d">${c === 'UZS' ? 'национальная валюта' : `1 ${SIGN[c]} = ${fmt(RATES[c], 'UZS')} · курс ЦБ (демо)`}</span></span></button>`).join('')}</div>
+    <button class="btn sec2" data-act="close">Готово</button>`;
+  } else if (o.type === 'setreport') {
+    const on = PREFS.report !== false, tm = PREFS.reportTime || '21:00';
+    body = `<div class="grab"></div><b style="font-size:18px">Ежедневный отчёт</b>
+    <button class="listrow" style="margin-top:12px" data-act="repon" role="switch" aria-checked="${on}"><span class="ri">${ic('bell')}</span><span><b>Присылать отчёт</b><br><span class="tiny muted">сводка дня от бота в Telegram</span></span><span class="lgsw ${on ? 'on' : ''}"></span><span></span></button>
+    ${on ? `<p class="small muted" style="margin:6px 0 8px">Во сколько присылать</p><div class="seg" role="group" aria-label="Время отчёта">${REPORT_TIMES.map((t) => `<button class="${t === tm ? 'on' : ''}" data-act="reptime" data-t="${t}">${t}</button>`).join('')}</div>
+    <p class="small muted" style="margin:14px 0 8px">Так будет выглядеть сообщение:</p>${reportPreview()}` : ''}
+    <p class="tiny muted" style="margin:12px 0">Сейчас бот присылает отчёт в своё время. Выбор сохраняется на этом телефоне, бот начнёт его учитывать после подключения Mini App к боту (этап М1.6).</p>
+    <button class="btn sec2" data-act="close">Готово</button>`;
+  } else if (o.type === 'setlock') {
+    const cur = PREFS.lock === 'pin' || PREFS.lock === 'bio' ? PREFS.lock : 'none', bioOk = bioState ? bioState.ok : null;
+    const bioD = bioOk === null ? 'проверяем, есть ли на телефоне…' : bioOk ? 'через Telegram, на этом телефоне' : 'доступно в Telegram на телефоне с Face ID или отпечатком';
+    body = `<div class="grab"></div><b style="font-size:18px">Вход в приложение</b><p class="small muted" style="margin:4px 0 0">Защита, если телефоном пользуется кто-то ещё.</p>
+    <div class="opts">
+      <button class="opt ${cur === 'none' ? 'on' : ''}" data-act="setlock" data-k="none"><span class="rd"></span><span><b>Без защиты</b><span class="d">приложение открывается сразу</span></span></button>
+      <button class="opt ${cur === 'bio' ? 'on' : ''}" data-act="setlock" data-k="bio" ${bioOk === false ? 'disabled style="opacity:.55"' : ''}><span class="rd"></span><span><b>${bioName() === 'Face ID' ? 'Face ID или отпечаток' : 'Отпечаток пальца'}</b><span class="d">${bioD}</span></span></button>
+      <button class="opt ${cur === 'pin' ? 'on' : ''}" data-act="setlock" data-k="pin"><span class="rd"></span><span><b>PIN-код</b><span class="d">${cur === 'pin' ? 'установлен · нажмите, чтобы сменить' : '4 цифры, хранится только на этом телефоне'}</span></span></button>
+    </div>
+    <button class="btn sec2" data-act="close">Готово</button>`;
+  } else if (o.type === 'pinset') {
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
+    body = `<div class="grab"></div><div style="display:grid;justify-items:center;gap:6px;text-align:center"><b style="font-size:18px">${o.first ? 'Повторите PIN-код' : 'Придумайте PIN-код'}</b><span class="small ${o.err ? 'neg' : 'muted'}">${o.err || '4 цифры. Понадобится при каждом входе'}</span>
+      <div class="pindots ${o.err ? 'err' : ''}">${[0, 1, 2, 3].map((i) => `<i class="${i < o.input.length ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="pinpad" style="margin-bottom:12px">${keys.map((k) => (k === '' ? '<span></span>' : `<button class="${k === '⌫' ? 'ghost' : ''}" data-act="pinkey" data-k="${k}" aria-label="${k === '⌫' ? 'Стереть' : k}">${k === '⌫' ? ic('bksp') : k}</button>`)).join('')}</div></div>
+    <button class="btn sec2" data-act="close">Отмена</button>`;
   } else if (o.type === 'bill') {
     const b = S.bills.find((x) => x.id === o.id);
     if (!b) { S.overlay = null; return ''; }
@@ -2485,6 +2618,41 @@ const handlers = {
     S.debtTab = o.dir; S.overlay = null; haptic(); render({ anim: false });
     toast(`<b>Долг записан</b><span class="tiny muted">${esc(person)} · ${fmt(v, A.cur)} · баланс ${A.name} ${lent ? 'уменьшился' : 'увеличился'}</span>`, u);
   },
+  setsheet: (d) => {
+    S.overlay = { type: { cur: 'setcur', report: 'setreport', lock: 'setlock' }[d.k] }; render({ overlayOnly: true });
+    if (d.k === 'lock' && !bioState) bioInit(() => { if (S.overlay && S.overlay.type === 'setlock') render({ overlayOnly: true }); });
+  },
+  setcur: (d) => { PREFS.cur = d.c; savePrefs(); S.cur = d.c; S.lastTotal = null; haptic(); render({ anim: false }); },
+  repon: () => { PREFS.report = PREFS.report === false; savePrefs(); haptic(); render({ anim: false }); },
+  reptime: (d) => { PREFS.reportTime = d.t; PREFS.report = true; savePrefs(); haptic(); render({ anim: false }); },
+  setlock: (d) => {
+    if (d.k === 'none') { PREFS.lock = 'none'; savePrefs(); haptic(); render({ anim: false }); toast('<b>Защита выключена</b><span class="tiny muted">приложение открывается сразу</span>'); return; }
+    if (d.k === 'pin') { S.overlay = { type: 'pinset', input: '', first: '', err: '' }; render({ overlayOnly: true }); return; }
+    bioInit((bm) => {
+      if (!bm) { render({ overlayOnly: true }); toast(`<b>${bioName()} здесь недоступен</b><span class="tiny muted">Откройте приложение в Telegram на телефоне</span>`); return; }
+      try {
+        bm.requestAccess({ reason: 'Вход в Who Wallet' }, (granted) => {
+          if (granted) { PREFS.lock = 'bio'; savePrefs(); haptic(); render({ anim: false }); toast(`<b>Вход по ${bioName()} включён</b><span class="tiny muted">спросим при следующем открытии</span>`); }
+          else toast('<b>Доступ не разрешён</b><span class="tiny muted">Разрешить можно в настройках Telegram</span>');
+        });
+      } catch (e) { toast('<b>Не получилось включить</b>'); }
+    });
+  },
+  pinkey: async (d) => {
+    const o = S.overlay; if (!o || o.type !== 'pinset') return;
+    o.err = ''; if (d.k === '⌫') o.input = o.input.slice(0, -1); else if (o.input.length < 4) o.input += d.k;
+    haptic(); render({ overlayOnly: true });
+    if (o.input.length < 4) return;
+    if (!o.first) { o.first = o.input; o.input = ''; setTimeout(() => render({ overlayOnly: true }), 120); return; }
+    if (o.input !== o.first) { o.first = ''; o.input = ''; o.err = 'Не совпало. Придумайте PIN-код ещё раз'; render({ overlayOnly: true }); return; }
+    PREFS.pinHash = await pinHash(o.input); PREFS.lock = 'pin'; savePrefs();
+    S.overlay = null; haptic(); render({ anim: false }); toast('<b>PIN-код установлен</b><span class="tiny muted">спросим при следующем открытии</span>');
+  },
+  lockkey: (d) => { lockKey(d.k); },
+  lockbio: () => { if (LOCK) { LOCK.msg = ''; renderLock(); } bioUnlock(); },
+  lockforgot: () => { if (LOCK) { LOCK.forgot = true; renderLock(); } },
+  lockback: () => { if (LOCK) { LOCK.forgot = false; renderLock(); } },
+  lockreset: () => { dropMine(); delete PREFS.pinHash; PREFS.lock = 'none'; savePrefs(); S = seed(); hideLock(); render({ top: true }); toast('<b>Защита сброшена</b><span class="tiny muted">записи на этом телефоне удалены</span>'); },
   calnav: (d) => { S.calOff = (S.calOff || 0) + Number(d.d); S.calSel = null; haptic(); render({ anim: false }); },
   calsel: (d) => { S.calSel = Number(d.d); haptic(); render({ anim: false }); },
   evbill: (d) => { S.overlay = { type: 'bill', id: +d.id, y: +d.y, m: +d.m }; render({ overlayOnly: true }); },
@@ -2598,6 +2766,8 @@ let swipeX = null;
 device.addEventListener('touchstart', (e) => { swipeX = S.overlay && S.overlay.type === 'side' ? e.touches[0].clientX : null; }, { passive: true });
 device.addEventListener('touchend', (e) => { if (swipeX != null && swipeX - e.changedTouches[0].clientX > 60) handlers.close(); swipeX = null; }, { passive: true });
 document.addEventListener('keydown', (e) => {
+  if (LOCK) { if (/^\d$/.test(e.key)) lockKey(e.key); else if (e.key === 'Backspace') lockKey('⌫'); return; }
+  if (S.overlay && S.overlay.type === 'pinset' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { handlers.pinkey({ k: e.key === 'Backspace' ? '⌫' : e.key }); return; }
   if (dockOpen && !S.overlay && e.key === 'Escape') { setDock(false); return; }
   if (!S.overlay) return;
   if (e.key === 'Escape') { handlers.close(); return; }
@@ -2616,6 +2786,8 @@ const SHOT = {
   'shot-newacc': [() => { S.tab = 'accounts'; render({ anim: false }); handlers.newacc(); S.overlay.name = 'Kapitalbank'; S.overlay.num = '5214'; }, ...keys('2500000')],
   'shot-limits': [() => handlers.push({ to: 'limits' })],
   'shot-cal': [() => handlers.push({ to: 'cal' })],
+  'shot-report': [() => { handlers.push({ to: 'profile' }); handlers.setsheet({ k: 'report' }); }],
+  'shot-lock': [() => { PREFS = { ...PREFS, lock: 'pin', pinHash: 'x' }; showLock(); lockKey('1'); lockKey('2'); }],
   'shot-newbill': [() => { handlers.push({ to: 'cal' }); handlers.newbill(); S.overlay.name = 'Кредит Kapitalbank'; S.overlay.cat = 'shop'; S.overlay.day = 15; }, ...keys('1200000')],
   'shot-tbpick': [() => handlers.tbopen()],
   'shot-dock': [() => { TB = 'expandable'; applyTbStyle(); updateTabbar(); setDock(true); }],
@@ -2635,6 +2807,9 @@ if (location.hash.startsWith('#shot-')) document.documentElement.classList.add('
 S = (!location.hash.startsWith('#shot-') && loadMine()) || seed();
 { const m = location.hash.match(/^#shot-tb-(\w+)$/); if (m && TB_STYLES.some((x) => x[0] === m[1])) TB = m[1]; } // #shot-tb-notch — снимок стиля без сохранения
 buildTabbar(); applyTbStyle();
+if (PREFS.cur && SIGN[PREFS.cur]) S.cur = PREFS.cur;
+if (!location.hash.startsWith('#shot-')) showLock();
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 60000) showLock(); }); // свернули больше чем на минуту — снова вход
 render({ top: true });
 (SHOT[location.hash.slice(1)] || []).forEach((fn) => fn());
 })();
