@@ -7,7 +7,7 @@
 <script>
 /* Номер сборки. При обновлении меняйте его здесь и в version.txt — тогда Telegram не покажет старую копию из кэша. */
 (function () {
-  var BUILD = '2026-11-20.4';
+  var BUILD = '2026-12-07.1';
   window.WW_BUILD = BUILD;
   try {
     if (!window.fetch || !window.URL || !/^https?:$/.test(location.protocol)) return;
@@ -49,7 +49,7 @@
   --bg: #F2F5F4; --surface: #FFFFFF; --surface2: #F1F6F4; --line: #DFE7E5; --text: #0F1B1D; --muted: #566964; --faint: #93A39F;
   --accent: #0B7F6B; --on-accent: #FFFFFF; --income: #0B8457; --expense: #C9443A; --warn: #A86F00; --info: #2F5FC8; --chip: #E6F0ED;
   --c1: #3B6FD8; --c2: #0B7F6B; --c3: #D49A1F; --c4: #8E5BD6; --c5: #B3C0BC; --c6: #D45C8A;
-  --card1: #0B7F6B; --card2: #2F5FC8; --card3: #6A47B8; --card4: #8A6420; --on-card: #FFFFFF;
+  --card1: #0B7F6B; --card2: #2F5FC8; --card3: #6A47B8; --card4: #8A6420; --card5: #A23B55; --card6: #34495A; --on-card: #FFFFFF;
   --dock: rgba(255,255,255,.74); --dock-line: rgba(15,27,29,.09); --dock-ink: #0F1B1D; --dock-on: #0B7F6B; --dock-on-ink: #FFFFFF; --dock-hi: rgba(11,127,107,.13); --dock-more: rgba(15,27,29,.07);
   --lg-tint: rgba(246,249,248,.42);
   --badge: #C9443A; --on-badge: #FFFFFF; --scrim: rgba(15,27,29,.45); --page: #E2EAE8; --frame: #C9D5D2; --shadow: 0 30px 80px -30px rgba(15,27,29,.35);
@@ -59,7 +59,7 @@
   --bg: #0B1316; --surface: #121D21; --surface2: #18262B; --line: #24343A; --text: #EDF4F2; --muted: #A6B8B3; --faint: #6F837D;
   --accent: #2BD4AE; --on-accent: #04241C; --income: #3DDC97; --expense: #FF715F; --warn: #F4B84A; --info: #6F9BFF; --chip: #1B2B30;
   --c1: #6F9BFF; --c2: #2BD4AE; --c3: #F4B84A; --c4: #B98AF5; --c5: #5D726C; --c6: #F08BC2;
-  --card1: #1E5A4C; --card2: #2B3F7A; --card3: #3A2E5C; --card4: #4A3F28; --on-card: #F4FAF8;
+  --card1: #1E5A4C; --card2: #2B3F7A; --card3: #3A2E5C; --card4: #4A3F28; --card5: #5C2734; --card6: #27343E; --on-card: #F4FAF8;
   --dock: rgba(30,41,45,.66); --dock-line: rgba(255,255,255,.1); --dock-ink: #EDF4F2; --dock-on: #FFFFFF; --dock-on-ink: #0B1316; --dock-hi: rgba(255,255,255,.13); --dock-more: rgba(255,255,255,.15);
   --lg-tint: rgba(18,28,32,.36);
   --badge: #FF715F; --on-badge: #2A0805; --scrim: rgba(3,8,10,.66); --page: #060C0E; --frame: #1C2629; --shadow: 0 30px 80px -30px rgba(0,0,0,.8); color-scheme: dark; } }
@@ -67,7 +67,7 @@
   --bg: #0B1316; --surface: #121D21; --surface2: #18262B; --line: #24343A; --text: #EDF4F2; --muted: #A6B8B3; --faint: #6F837D;
   --accent: #2BD4AE; --on-accent: #04241C; --income: #3DDC97; --expense: #FF715F; --warn: #F4B84A; --info: #6F9BFF; --chip: #1B2B30;
   --c1: #6F9BFF; --c2: #2BD4AE; --c3: #F4B84A; --c4: #B98AF5; --c5: #5D726C; --c6: #F08BC2;
-  --card1: #1E5A4C; --card2: #2B3F7A; --card3: #3A2E5C; --card4: #4A3F28; --on-card: #F4FAF8;
+  --card1: #1E5A4C; --card2: #2B3F7A; --card3: #3A2E5C; --card4: #4A3F28; --card5: #5C2734; --card6: #27343E; --on-card: #F4FAF8;
   --dock: rgba(30,41,45,.66); --dock-line: rgba(255,255,255,.1); --dock-ink: #EDF4F2; --dock-on: #FFFFFF; --dock-on-ink: #0B1316; --dock-hi: rgba(255,255,255,.13); --dock-more: rgba(255,255,255,.15);
   --lg-tint: rgba(18,28,32,.36);
   --badge: #FF715F; --on-badge: #2A0805; --scrim: rgba(3,8,10,.66); --page: #060C0E; --frame: #1C2629; --shadow: 0 30px 80px -30px rgba(0,0,0,.8); color-scheme: dark; }
@@ -427,6 +427,20 @@ svg.i.sm { width: 14px; height: 14px; stroke-width: 2.6; }
 .accard b { font-size: 22px; font-weight: 800; }
 .listrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 18px; gap: 12px; align-items: center; background: var(--surface); border-radius: 16px; padding: 13px 14px; margin-bottom: 8px; width: 100%; text-align: left; color: var(--text); }
 .listrow > svg.i { width: 18px; height: 18px; color: var(--faint); }
+/* лимиты: строка с полоской прогресса */
+.limrow { display: grid; grid-template-columns: 38px minmax(0, 1fr) 18px; gap: 12px; align-items: center; background: var(--surface); border-radius: 16px; padding: 13px 14px; margin-bottom: 8px; width: 100%; text-align: left; color: var(--text); }
+.limrow > svg.i { width: 18px; height: 18px; color: var(--faint); }
+.limrow .ri, .listrow .ri.cat { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; }
+.limrow .ri svg.i { width: 20px; height: 20px; }
+.lr-main { display: grid; gap: 6px; min-width: 0; }
+.lr-main b { font-weight: 800; }
+/* новый счёт: живой предпросмотр карты и цвета */
+.nacc-prev { cursor: default; margin: 12px 0 4px; min-height: 108px; }
+.nacc-prev .ph { opacity: .6; }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 2px; }
+.sw { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--cc), color-mix(in srgb, var(--cc) 70%, #000)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); transition: transform .15s; }
+.sw.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); transform: scale(1.06); }
+.nacc-seg { margin-top: 10px; }
 .listrow .ri { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent); }
 .listrow .ri svg.i { width: 18px; height: 18px; }
 
@@ -552,6 +566,8 @@ html.no-anim .device { width: 390px; height: 844px; min-height: 0; border-radius
       <li>Аналитика → «Спросить» → AI-помощник отвечает по этим же данным.</li>
       <li><b>Бейджи на нижнем меню:</b> «Операции» — сколько новых записей (в списке они отмечены точкой), «Счета» — долги с просрочкой или сроком в ближайшие 3 дня, точка на «Аналитике» — лимит категории исчерпан. Бейдж гаснет, когда раздел открыт. Добавьте расход на главной — счётчик на «Операциях» подпрыгнет.</li>
       <li><b>Боковое меню:</b> кнопка ☰ слева вверху → плавающая панель со всеми разделами, бейджами и профилем. Закрывается крестиком, тапом мимо панели или свайпом влево.</li>
+      <li><b>Новый счёт:</b> Счета → «+» или «Новый счёт»: название, карта или наличные, валюта, цвет и стартовый баланс. Карта собирается на глазах.</li>
+      <li><b>Лимиты:</b> Главная → «Все лимиты» (или ☰ → «Лимиты»): все лимиты месяца, задать лимит любой категории, изменить или удалить.</li>
       <li><b>Liquid Glass:</b> док внизу — не размытие, а настоящая линза: край преломляет и чуть увеличивает экран под ним, по кромке радужный отлив и блик. Прокрутите главную — содержимое «перетекает» через стекло. Выключается в Профиле.</li>
       <li><b>Открытие кошелька:</b> нажмите «Счета» — иконка вырастает в кошелёк, клапан откидывается, главная карта выезжает изнутри, баланс пересчитывается, карты и операции появляются по очереди. Уходите на другую вкладку — кошелёк закрывается в обратном порядке.</li>
       <li><b>Новое — Expandable (Finance App Navigation):</b> стеклянный док с иконками и кнопкой «⋯» справа. Нажмите её — над доком раскроется меню: новая операция, долги, цели, AI-помощник, настройки.</li>
@@ -1287,6 +1303,8 @@ const reserveGoal = () => S.goals.find((g) => g.type === 'reserve');
 const bal = (a) => balanceRaw(a, S.ops);
 const accOf = (id) => S.accounts.find((a) => a.id === id);
 const accName = (a) => a.name + (a.num ? ` ·· ${a.num}` : '');
+const CARD_COLORS = ['--card1', '--card2', '--card3', '--card4', '--card5', '--card6'];
+const accKind = (a) => (a.num ? '·· ' + a.num : a.kind === 'cash' || a.id === 'cash' ? 'кошелёк' : 'карта');
 const totalUZS = () => S.accounts.reduce((s, a) => s + conv(bal(a), a.cur, 'UZS'), 0);
 const opUZS = (o) => conv(o.amount, o.cur, 'UZS');
 const flowUZS = (o) => (o.kind === 'income' ? 1 : o.kind === 'debt' || o.kind === 'fx' ? o.sign : o.kind === 'transfer' ? 0 : -1) * opUZS(o);
@@ -1388,7 +1406,7 @@ function homeScreen() {
   const pts = series(PERIOD_DAYS[S.period]), first = pts[0], ch = first ? ((pts[pts.length - 1] - first) / Math.abs(first)) * 100 : 0;
   const daysLeft = daysInMonth(n) - n.getDate();
   const expShare = ms.inc ? Math.min(1, ms.exp / ms.inc) : ms.exp ? 1 : 0;
-  const limits = Object.entries(S.budgets).map(([id, lim]) => { const sp = ms.byCat[id] || 0; return { id, r: sp / lim, left: lim - sp }; });
+  const limits = Object.entries(S.budgets).map(([id, lim]) => { const sp = ms.byCat[id] || 0; return { id, r: sp / lim, left: lim - sp }; }).sort((a, b) => b.r - a.r).slice(0, 3);
   const cats = Object.entries(ms.byCat).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 4), other = cats.slice(4).reduce((s, [, v]) => s + v, 0);
   const parts = [...top.map(([id, v]) => ({ name: catOf(id).name, v, col: `var(${catOf(id).col})` })), ...(other ? [{ name: 'Другие', v: other, col: 'var(--c5)' }] : [])];
   const C = 2 * Math.PI * 44; let accum = 0;
@@ -1418,7 +1436,8 @@ function homeScreen() {
     <div class="trio"><div><span class="lbl"><i style="background:var(--income)"></i>Доходы</span><b class="money">${num(ms.inc, 'UZS', { round: true })}</b></div>
       <div><span class="lbl"><i style="background:var(--expense)"></i>Расходы</span><b class="money">${num(ms.exp, 'UZS', { round: true })}</b></div>
       <div><span class="lbl"><i style="background:var(--accent)"></i>Разница</span><b class="money acc">${num(ms.inc - ms.exp, 'UZS', { sign: true, round: true })}</b></div></div></div>
-  ${limits.length ? `<div class="sec"><h3>Лимиты</h3><button class="link" data-act="toast" data-msg="Список всех лимитов появится в следующей версии прототипа">Все лимиты</button></div>` : ''}
+  <div class="sec"><h3>Лимиты</h3><button class="link" data-act="push" data-to="limits">${limits.length ? 'Все лимиты' : 'Задать'}</button></div>
+  ${limits.length ? '' : `<button class="listrow" data-act="push" data-to="limits"><span class="ri">${ic('pie')}</span><span><b>Лимитов пока нет</b><br><span class="tiny muted">Задайте сумму на месяц для кафе, такси или покупок</span></span><span></span>${ic('right')}</button>`}
   <div class="limits">${limits.map((l) => `<button class="limit" data-act="push" data-to="limit" data-id="${l.id}">${ring(l.r, 44, 5, ratioColor(l.r), Math.round(l.r * 100) + '%', 'lim-' + l.id)}<span class="chev">${ic('right')}</span>
     <b>${catOf(l.id).name}</b><span class="tiny muted">${l.left >= 0 ? 'осталось' : 'сверх лимита'}</span><span class="v money ${l.left < 0 ? 'neg' : ''}">${short(Math.abs(l.left))}</span></button>`).join('')}</div>
   <div class="sec"><h3>Последние операции</h3><button class="link" data-act="tab" data-to="ops">Все</button></div>
@@ -1475,12 +1494,12 @@ function analyticsScreen() {
 
 function accountsScreen() {
   const lent = debtSumUZS('lent'), owe = debtSumUZS('borrowed'), car = mainGoal();
-  return `<div class="between titlebar"><div class="row">${menuBtn()}<h1 class="h-title">Счета</h1></div><button class="iconbtn" style="background:var(--accent);color:var(--on-accent)" data-act="toast" data-msg="Добавление счёта появится в следующей версии прототипа" aria-label="Новый счёт">${ic('plus')}</button></div>
+  return `<div class="between titlebar"><div class="row">${menuBtn()}<h1 class="h-title">Счета</h1></div><button class="iconbtn" style="background:var(--accent);color:var(--on-accent)" data-act="newacc" aria-label="Новый счёт">${ic('plus')}</button></div>
   <div class="muted small">Всего на счетах</div><div style="font-size:28px;font-weight:800;margin:2px 0 14px" class="money" id="wtotal" data-v="${totalUZS()}">${fmt(totalUZS(), 'UZS', { round: true })}</div>
-  <div class="stagger wo-cards">${S.accounts.map((a) => `<button class="accard" style="--cc:var(${a.cc})" data-act="filteracc" data-id="${a.id}" aria-label="Операции по счёту ${a.name}"><div class="between"><b style="font-size:15px">${a.name}</b><span>${a.num ? '·· ' + a.num : a.id === 'cash' ? 'кошелёк' : 'карта'}</span></div>
+  <div class="stagger wo-cards">${S.accounts.map((a) => `<button class="accard" style="--cc:var(${a.cc})" data-act="filteracc" data-id="${a.id}" aria-label="Операции по счёту ${a.name}"><div class="between"><b style="font-size:15px">${a.name}</b><span>${accKind(a)}</span></div>
     <div class="between"><b class="money">${fmt(bal(a), a.cur)}</b>${a.cur !== 'UZS' ? `<span class="money">≈ ${fmt(conv(bal(a), a.cur, 'UZS'), 'UZS', { round: true })}</span>` : ''}</div>
     ${reservedOn(a.id) ? `<div class="between" style="font-size:12px"><span class="money">в резерве ${fmt(reservedOn(a.id), a.cur)}</span><span class="money">свободно ${fmt(freeOf(a), a.cur)}</span></div>` : ''}</button>`).join('')}</div>
-  <div class="two" style="margin:6px 0 18px"><button class="btn sec2" data-act="add" data-mode="transfer">Перевести</button><button class="btn sec2" data-act="toast" data-msg="Добавление счёта появится в следующей версии прототипа">Новый счёт</button></div>
+  <div class="two" style="margin:6px 0 18px"><button class="btn sec2" data-act="add" data-mode="transfer">Перевести</button><button class="btn sec2" data-act="newacc">Новый счёт</button></div>
   <button class="listrow" data-act="push" data-to="debts"><span class="ri">${ic('people')}</span><span><b>Долги</b><br><span class="tiny muted money">мне должны ${short(lent)} · я должен ${short(owe)}</span></span>${newDebts() ? `<span class="rbadge" aria-label="требуют внимания: ${newDebts()}">${newDebts()}</span>` : '<span></span>'}${ic('right')}</button>
   <button class="listrow" data-act="push" data-to="goal"><span class="ri">${ic('target')}</span><span><b>Цели и резерв</b><br><span class="tiny muted money">отложено ${short(reservedUZS())}${car ? ` · ${esc(car.name)} ${Math.round((goalSaved(car) / car.target) * 100)}%` : ' · целей пока нет'}</span></span><span></span>${ic('right')}</button>
   <div class="sec"><h3>Последние операции</h3><button class="link" data-act="tab" data-to="ops">Все</button></div>
@@ -1488,6 +1507,7 @@ function accountsScreen() {
 }
 
 function limitScreen(id) {
+  if (!S.budgets[id]) return `${backHdr(catOf(id).name)}<div class="empty">${ic('pie')}<b style="color:var(--text)">Лимит не задан</b><span class="small">Задайте сумму на месяц, и приложение подскажет, когда подходите к границе</span></div><button class="btn" data-act="limset" data-id="${id}">Задать лимит</button>`;
   const c = catOf(id), lim = S.budgets[id], ms = monthStats(0), sp = ms.byCat[id] || 0, r = sp / lim, n = new Date();
   const daysLeft = daysInMonth(n) - n.getDate() + 1, left = lim - sp;
   const ops = sortedOps().filter((o) => o.cat === id && o.date >= ms.from);
@@ -1496,7 +1516,21 @@ function limitScreen(id) {
   <div class="qa" style="grid-template-columns:repeat(3,1fr)"><div class="card"><span class="tiny muted">Лимит</span><b class="money" style="font-size:15px">${short(lim)}</b></div><div class="card"><span class="tiny muted">Потрачено</span><b class="money" style="font-size:15px">${short(sp)}</b></div><div class="card"><span class="tiny muted">${left >= 0 ? 'Осталось' : 'Сверх'}</span><b class="money" style="font-size:15px;color:${left >= 0 ? ratioColor(r) : 'var(--expense)'}">${short(Math.abs(left))}</b></div></div>
   <div class="note" style="--nc:${left > 0 ? ratioColor(r) : 'var(--expense)'};margin-top:12px">${ic(left > 0 ? 'pie' : 'warn')}${left > 0 ? `Чтобы уложиться: до ${short(left / daysLeft)} сум в день` : `Лимит превышен на ${fmt(-left, 'UZS', { round: true })}`}</div>
   <div class="sec"><h3>Операции</h3><span class="small muted">${ops.length}</span></div><div class="ops">${ops.slice(0, 8).map(opRow).join('') || '<div class="empty small">В этом месяце операций нет</div>'}</div>
-  <button class="btn sec2" style="margin-top:16px" data-act="toast" data-msg="Изменение лимита появится в следующей версии прототипа">Изменить лимит</button>`;
+  <div class="two" style="margin-top:16px"><button class="btn sec2" data-act="limset" data-id="${id}">Изменить лимит</button><button class="btn ghost-danger" data-act="limdel" data-id="${id}">Удалить</button></div>`;
+}
+/** все лимиты месяца + категории без лимита (нажать — задать) */
+function limitsScreen() {
+  const ms = monthStats(0), n = new Date(), ids = Object.keys(S.budgets).sort((a, b) => (ms.byCat[b] || 0) / S.budgets[b] - (ms.byCat[a] || 0) / S.budgets[a]);
+  const tot = ids.reduce((x, k) => x + S.budgets[k], 0), sp = ids.reduce((x, k) => x + (ms.byCat[k] || 0), 0), free = CATS.expense.filter((c) => !S.budgets[c.id]);
+  const tint = (c) => `background:color-mix(in srgb,var(${c.col}) 16%,transparent);color:var(${c.col})`;
+  return `${backHdr('Лимиты', `на ${MNOM[n.getMonth()].toLowerCase()}`)}
+  ${ids.length ? `<div class="card" style="margin-bottom:14px"><div class="between"><span class="small muted">Потрачено по лимитам</span><b class="money">${short(sp)} из ${short(tot)}</b></div>
+    <div class="progress" style="margin-top:10px">${fill((sp / tot) * 100, 'lims-all', `background:${ratioColor(sp / tot)}`)}</div><span class="tiny muted">осталось ${daysInMonth(n) - n.getDate() + 1} дн. месяца</span></div>`
+    : `<div class="empty">${ic('pie')}<b style="color:var(--text)">Лимитов пока нет</b><span class="small">Выберите категорию ниже и задайте сумму на месяц</span></div>`}
+  <div class="stagger">${ids.map((k) => { const c = catOf(k), lim = S.budgets[k], x = ms.byCat[k] || 0, r = x / lim, left = lim - x;
+    return `<button class="limrow" data-act="push" data-to="limit" data-id="${k}"><span class="ri" style="${tint(c)}">${ic(c.icon)}</span><span class="lr-main"><span class="between"><b>${c.name}</b><b style="color:${ratioColor(r)}">${Math.round(r * 100)}%</b></span>
+      <span class="track">${fill(r * 100, 'lr-' + k, `background:${ratioColor(r)}`)}</span><span class="tiny muted money">${short(x)} из ${short(lim)} · ${left >= 0 ? `осталось ${short(left)}` : `сверх ${short(-left)}`}</span></span>${ic('right')}</button>`; }).join('')}</div>
+  ${free.length ? `<div class="sec"><h3>Без лимита</h3><span class="small muted">нажмите, чтобы задать</span></div>${free.map((c) => `<button class="listrow" data-act="limset" data-id="${c.id}"><span class="ri cat" style="${tint(c)}">${ic(c.icon)}</span><span><b>${c.name}</b><br><span class="tiny muted money">в ${MPREP[n.getMonth()]} потрачено ${short(ms.byCat[c.id] || 0)}</span></span><span class="small acc" style="font-weight:800">+ лимит</span>${ic('right')}</button>`).join('')}` : ''}`;
 }
 
 function opScreen(id) {
@@ -1643,7 +1677,7 @@ function sideHTML() {
     <div class="slabel">Разделы</div>
     ${item('home', 'Главная', 'home')}${item('ops', 'Операции', 'list', cnt(nb.ops))}${item('analytics', 'Аналитика', 'chart', cnt(nb.analytics))}${item('accounts', 'Счета', 'wallet')}
     <div class="slabel">Деньги</div>
-    ${item('debts', 'Долги', 'people', cnt(nb.accounts))}${item('goal', 'Цели и резерв', 'target')}${item('ai', 'AI-помощник', 'spark')}${item('cal', 'Календарь', 'cal', '<span class="stag">скоро</span>')}
+    ${item('debts', 'Долги', 'people', cnt(nb.accounts))}${item('goal', 'Цели и резерв', 'target')}${item('limits', 'Лимиты', 'pie')}${item('ai', 'AI-помощник', 'spark')}${item('cal', 'Календарь', 'cal', '<span class="stag">скоро</span>')}
     <div class="slabel">Вид</div>
     ${item('tbpick', 'Нижнее меню', 'layout', `<span class="stag">${TB_STYLES.findIndex((x) => x[0] === TB) + 1} ${TB_STYLES.find((x) => x[0] === TB)[1]}</span>`)}
     <div class="sfoot"><button class="sme" data-act="sidego" data-to="profile"><span class="av">${esc((tgName() || 'R')[0].toUpperCase())}</span><span style="min-width:0"><b>${esc(me)}</b><span class="tiny">Профиль и настройки</span></span>${ic('right')}</button></div>
@@ -1767,6 +1801,20 @@ function sheetHTML() {
     ${amountHTML(o.input, 'UZS')}
     ${keypad()}
     <div class="two"><button class="btn sec2" data-act="close">Отмена</button><button class="btn" data-act="newgoalok" ${ok ? '' : 'disabled'}>Создать цель</button></div>`;
+  } else if (o.type === 'newacc') {
+    const v = amountVal(o.input), ok = !!(o.name || '').trim(), cash = o.kind === 'cash';
+    body = `<div class="grab"></div><b style="font-size:18px">Новый счёт</b>
+    <div class="accard nacc-prev" style="--cc:var(${o.cc})" aria-hidden="true"><div class="between"><b style="font-size:15px" id="nacc-name" class="${o.name ? '' : 'ph'}">${esc(o.name || 'Название счёта')}</b><span id="nacc-kind">${accKind({ num: cash ? '' : o.num, kind: o.kind })}</span></div>
+      <div class="between"><b class="money">${fmt(v, o.cur)}</b>${o.cur !== 'UZS' ? `<span class="money">≈ ${fmt(conv(v, o.cur, 'UZS'), 'UZS', { round: true })}</span>` : ''}</div></div>
+    <input class="comment" id="aname" placeholder="Название, например «Kapitalbank»" value="${esc(o.name || '')}" autocomplete="off" maxlength="24" aria-label="Название счёта" style="margin-top:8px">
+    <div class="seg nacc-seg" role="group" aria-label="Вид счёта"><button class="${cash ? '' : 'on'}" data-act="naset" data-k="kind" data-v="card">Карта</button><button class="${cash ? 'on' : ''}" data-act="naset" data-k="kind" data-v="cash">Наличные</button></div>
+    <div class="seg nacc-seg" role="group" aria-label="Валюта">${['UZS', 'USD', 'EUR', 'RUB'].map((c) => `<button class="${o.cur === c ? 'on' : ''}" data-act="naset" data-k="cur" data-v="${c}">${c}</button>`).join('')}</div>
+    ${cash ? '' : `<input class="comment" id="anum" inputmode="numeric" placeholder="Последние 4 цифры карты, если хотите" value="${esc(o.num || '')}" autocomplete="off" aria-label="Последние 4 цифры карты" style="margin-top:10px;margin-bottom:0">`}
+    <div class="swatches" role="group" aria-label="Цвет карты">${CARD_COLORS.map((c, i) => `<button class="sw ${o.cc === c ? 'on' : ''}" style="--cc:var(${c})" data-act="naset" data-k="cc" data-v="${c}" aria-label="Цвет ${i + 1}" aria-pressed="${o.cc === c}"></button>`).join('')}</div>
+    <p class="small muted" style="margin:12px 0 0">Сколько денег на счёте сейчас</p>
+    ${amountHTML(o.input, o.cur)}
+    ${keypad()}
+    <div class="two"><button class="btn sec2" data-act="close">Отмена</button><button class="btn" data-act="newaccok" ${ok ? '' : 'disabled'}>Создать счёт</button></div>`;
   } else if (o.type === 'pickacc') {
     const cur = o.parent[o.k];
     body = `<div class="grab"></div><b style="font-size:18px">${o.k === 'to' ? 'Куда перевести' : 'Выберите счёт'}</b><div style="margin-top:12px">${S.accounts.map((a) => `<button class="listrow" data-act="setacc" data-id="${a.id}"><span class="ri" style="background:var(${a.cc});color:var(--on-card)">${ic('wallet')}</span><b>${accName(a)}</b><span class="small muted money">${fmt(bal(a), a.cur)}</span>${cur === a.id ? ic('check') : '<span></span>'}</button>`).join('')}</div>
@@ -2049,7 +2097,7 @@ function closeWallet(go) {
 }
 function renderScreen(opts) {
   const v = view(), screen = document.getElementById('screen'), device = document.getElementById('device');
-  const map = { home: homeScreen, ops: opsScreen, analytics: analyticsScreen, accounts: accountsScreen, limit: () => limitScreen(v.id), op: () => opScreen(v.id), debts: debtsScreen, debt: () => debtScreen(v.id), goal: goalScreen, ai: aiScreen, profile: profileScreen };
+  const map = { home: homeScreen, ops: opsScreen, analytics: analyticsScreen, accounts: accountsScreen, limit: () => limitScreen(v.id), limits: limitsScreen, op: () => opScreen(v.id), debts: debtsScreen, debt: () => debtScreen(v.id), goal: goalScreen, ai: aiScreen, profile: profileScreen };
   markSeen(v);
   const key = v.s + ':' + (v.id ?? ''), same = key === lastKey, st = screen.scrollTop;
   screen.innerHTML = map[v.s]();
@@ -2230,6 +2278,8 @@ const handlers = {
     if (u.type === 'restore') S.ops.push(u.op);
     if (u.type === 'edit') Object.assign(S.ops.find((o) => o.id === u.id) || {}, u.prev);
     if (u.type === 'snap') { S.debts = u.debts; S.ops = u.ops; S.goals = u.goals; }
+    if (u.type === 'budget') { if (u.prev == null) delete S.budgets[u.cat]; else S.budgets[u.cat] = u.prev; }
+    if (u.type === 'accdel') S.accounts = S.accounts.filter((a) => a.id !== u.id || S.ops.some((x) => x.acc === a.id || x.to === a.id));
     clearInterval(toastTimer); S.undo = null; haptic(); render({ anim: false }); toast('<b>Отменено</b><span class="tiny muted">всё вернулось как было</span>');
   },
   editamt: (d) => { const x = S.ops.find((o) => o.id === +d.id); S.overlay = { type: 'amount', title: 'Новая сумма', hint: `Сейчас ${fmt(x.amount, x.cur)}`, ok: 'Сохранить', input: '', cur: x.cur, target: { kind: 'op', id: x.id } }; render({ overlayOnly: true }); },
@@ -2276,6 +2326,7 @@ const handlers = {
   negback: () => { S.overlay = S.overlay.parent; render({ overlayOnly: true }); },
   amountok: () => {
     const o = S.overlay, v = amountVal(o.input), t = o.target; S.overlay = null; haptic();
+    if (t.kind === 'limit') { const prev = S.budgets[t.id]; S.budgets[t.id] = v; render({ anim: false }); toast(`<b>${prev ? 'Лимит изменён' : 'Лимит задан'}</b><span class="tiny muted">${catOf(t.id).name} · ${fmt(v, 'UZS', { round: true })} в месяц</span>`, { type: 'budget', cat: t.id, prev }); return; }
     if (t.kind === 'op') { const x = S.ops.find((y) => y.id === t.id), prev = { amount: x.amount, toAmount: x.toAmount }; x.amount = v; if (x.kind === 'transfer') x.toAmount = r2(conv(v, x.cur, accOf(x.to).cur)); render({ anim: false }); toast(`<b>Сумма изменена</b><span class="tiny muted">было ${fmt(prev.amount, x.cur)} · балансы пересчитаны</span>`, { type: 'edit', id: x.id, prev }); }
   },
   ask: (d) => {
@@ -2305,6 +2356,25 @@ const handlers = {
     S.debtTab = o.dir; S.overlay = null; haptic(); render({ anim: false });
     toast(`<b>Долг записан</b><span class="tiny muted">${esc(person)} · ${fmt(v, A.cur)} · баланс ${A.name} ${lent ? 'уменьшился' : 'увеличился'}</span>`, u);
   },
+  newacc: () => { const used = S.accounts.map((a) => a.cc); S.overlay = { type: 'newacc', name: '', kind: 'card', cur: 'UZS', num: '', cc: CARD_COLORS.find((c) => !used.includes(c)) || CARD_COLORS[S.accounts.length % CARD_COLORS.length], input: '' }; render({ overlayOnly: true }); },
+  naset: (d) => { S.overlay[d.k] = d.v; haptic(); render({ overlayOnly: true }); },
+  newaccok: () => {
+    const o = S.overlay, name = (o.name || '').trim(); if (!name) return;
+    const v = amountVal(o.input), id = 'a' + Date.now().toString(36), num = o.kind === 'card' ? (o.num || '').replace(/\D/g, '').slice(-4) : '';
+    S.accounts.push({ id, name, num, kind: o.kind, cur: o.cur, cc: o.cc, initial: v, target: v });
+    S.overlay = null; haptic(); render({ anim: false });
+    toast(`<b>Счёт создан</b><span class="tiny muted">${esc(name)} · ${fmt(v, o.cur)}</span>`, { type: 'accdel', id });
+  },
+  limset: (d) => {
+    const c = catOf(d.id), cur = S.budgets[d.id], sp = monthStats(0).byCat[d.id] || 0;
+    S.overlay = { type: 'amount', title: cur ? `Лимит: ${c.name}` : `Новый лимит: ${c.name}`, hint: `${cur ? `Сейчас ${fmt(cur, 'UZS', { round: true })} в месяц. ` : ''}В ${MPREP[new Date().getMonth()]} уже потрачено ${fmt(sp, 'UZS', { round: true })}`, ok: 'Сохранить', input: '', cur: 'UZS', target: { kind: 'limit', id: d.id } };
+    render({ overlayOnly: true });
+  },
+  limdel: (d) => {
+    const prev = S.budgets[d.id]; if (prev == null) return; delete S.budgets[d.id];
+    if (view().s === 'limit') S.stack.pop(); haptic(); render({ back: true });
+    toast(`<b>Лимит удалён</b><span class="tiny muted">${catOf(d.id).name} · был ${fmt(prev, 'UZS', { round: true })}</span>`, { type: 'budget', cat: d.id, prev });
+  },
   newgoal: () => { S.overlay = { type: 'newgoal', name: '', input: '' }; render({ overlayOnly: true }); },
   newgoalok: () => {
     const o = S.overlay, v = amountVal(o.input), name = (o.name || '').trim();
@@ -2321,6 +2391,7 @@ function captureInputs() {
   if (o.type === 'add' && get('comment')) o.comment = get('comment').value;
   if (o.type === 'newdebt' && get('person')) o.person = get('person').value;
   if (o.type === 'newgoal' && get('gname')) o.name = get('gname').value;
+  if (o.type === 'newacc') { if (get('aname')) o.name = get('aname').value; if (get('anum')) o.num = get('anum').value.replace(/\D/g, '').slice(0, 4); }
 }
 function scrollChat() { const sc = document.getElementById('screen'); sc.scrollTop = sc.scrollHeight; }
 
@@ -2333,6 +2404,14 @@ device.addEventListener('click', (e) => {
 });
 device.addEventListener('input', (e) => {
   const o = S.overlay;
+  if (o && o.type === 'newacc' && (e.target.id === 'aname' || e.target.id === 'anum')) { // карта в предпросмотре меняется сразу, без перерисовки поля
+    if (e.target.id === 'anum') { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); o.num = e.target.value; } else o.name = e.target.value;
+    const nm = document.getElementById('nacc-name'), kd = document.getElementById('nacc-kind'), b = document.querySelector('[data-act="newaccok"]');
+    if (nm) { nm.textContent = o.name.trim() || 'Название счёта'; nm.classList.toggle('ph', !o.name.trim()); }
+    if (kd) kd.textContent = accKind({ num: o.kind === 'cash' ? '' : o.num, kind: o.kind });
+    if (b) b.disabled = !o.name.trim();
+    return;
+  }
   if (o && (e.target.id === 'person' || e.target.id === 'gname')) { // кнопка «Записать» оживает сразу, без перерисовки поля
     if (e.target.id === 'person') o.person = e.target.value; else o.name = e.target.value;
     const b = document.querySelector(o.type === 'newdebt' ? '[data-act="newdebtok"]' : '[data-act="newgoalok"]');
@@ -2364,10 +2443,10 @@ document.addEventListener('keydown', (e) => {
   if (dockOpen && !S.overlay && e.key === 'Escape') { setDock(false); return; }
   if (!S.overlay) return;
   if (e.key === 'Escape') { handlers.close(); return; }
-  if (!['add', 'amount', 'alloc', 'dpay', 'newdebt', 'newgoal'].includes(S.overlay.type) || e.target.tagName === 'INPUT') return;
+  if (!['add', 'amount', 'alloc', 'dpay', 'newdebt', 'newgoal', 'newacc'].includes(S.overlay.type) || e.target.tagName === 'INPUT') return;
   captureInputs();
   if (/^\d$/.test(e.key)) typeKey(e.key); else if (e.key === ',' || e.key === '.') typeKey(','); else if (e.key === 'Backspace') typeKey('⌫');
-  else if (e.key === 'Enter') { const b = document.querySelector('.sheet [data-act="save"], .sheet [data-act="amountok"], .sheet [data-act="allocok"], .sheet [data-act="dpayok"], .sheet [data-act="newdebtok"], .sheet [data-act="newgoalok"]'); if (b && !b.disabled) b.click(); }
+  else if (e.key === 'Enter') { const b = document.querySelector('.sheet [data-act="save"], .sheet [data-act="amountok"], .sheet [data-act="allocok"], .sheet [data-act="dpayok"], .sheet [data-act="newdebtok"], .sheet [data-act="newgoalok"], .sheet [data-act="newaccok"]'); if (b && !b.disabled) b.click(); }
 });
 
 // снимки экранов для отчёта: адрес вида #shot-… открывает нужное состояние без анимаций
@@ -2376,6 +2455,8 @@ const openDebt = (id) => [() => handlers.push({ to: 'debts' }), () => handlers.p
 const SHOT = {
   'shot-home': [],
   'shot-side': [() => handlers.side()],
+  'shot-newacc': [() => { S.tab = 'accounts'; render({ anim: false }); handlers.newacc(); S.overlay.name = 'Kapitalbank'; S.overlay.num = '5214'; }, ...keys('2500000')],
+  'shot-limits': [() => handlers.push({ to: 'limits' })],
   'shot-tbpick': [() => handlers.tbopen()],
   'shot-dock': [() => { TB = 'expandable'; applyTbStyle(); updateTabbar(); setDock(true); }],
   'shot-zero': [() => { S = zeroState(); render({ anim: false }); }],
